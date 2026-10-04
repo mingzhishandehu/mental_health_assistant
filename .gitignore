@@ -1,0 +1,22 @@
+# ===== 依赖与构建产物 =====
+node_modules/
+dist/
+
+# ===== 环境与密钥（任何目录下的 .env 都不进库）=====
+.env
+.env.local
+.env.*.local
+
+# ===== 运行时数据与日志 =====
+uploads/
+*.log
+
+# ===== 本地工具 =====
+.workbuddy/
+.zcode/
+
+# ===== 设计素材（体积大且未被代码引用，仅保留在本地）=====
+design-assets/
+
+# ===== 归档的旧仓库历史（ai-vue 原 ts-refactor 分支仓库）=====
+.git-legacy-*/

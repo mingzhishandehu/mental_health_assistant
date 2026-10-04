@@ -1,0 +1,441 @@
+/* ============================================================
+   设计令牌 · 温暖疗愈风（Warm Healing Design System）
+   - 全站唯一取色处：视图与组件一律引用 var(--color-*) / var(--radius-*)
+     / var(--space-*) / var(--shadow-*) / var(--duration-*)，禁止散落硬编码
+   - 日间 day 为默认；夜间 night / 星空 starry / 森林 forest
+     通过 html[data-theme] 重映射同一批语义变量实现换肤
+   ============================================================ */
+
+@use 'sass:map';
+
+/* ---------- 原始色板（锚点色，仅本文件允许出现色值） ---------- */
+$palette: (
+  'cream':        #FAF7F2, // 奶白暖米 · 页面底色
+  'cream-deep':   #F3EDE4, // 暖米 · 分区/表头底
+  'surface':      #FFFDF9, // 暖白 · 卡片面（避免大面积纯白）
+  'surface-alt':  #F6F1E8, // 暖白加深 · 嵌套面板
+  'ink':          #3E3A36, // 深棕灰 · 主文字
+  'ink-soft':     #6B645C, // 次级文字
+  'ink-muted':    #928A80, // 弱化文字
+  'sage':         #7A9E7E, // 鼠尾草绿 · 主色
+  'sage-deep':    #577A5A, // 主色深 · 悬停/白字可读
+  'coral':        #E8927C, // 暖珊瑚 · 点缀
+  'coral-deep':   #C96F52, // 珊瑚深
+  'sand':         #D9B98C, // 暖沙 · 辅助点缀
+  'border':       #E5DCCE, // 暖边框
+  'border-light': #EDE5D8, // 浅边框
+);
+
+/* ---------- 日间（默认）语义令牌 ---------- */
+:root {
+  /* 色彩 · 面板 */
+  --color-bg: #{map.get($palette, 'cream')};
+  --color-bg-soft: #{map.get($palette, 'cream-deep')};
+  --color-surface: #{map.get($palette, 'surface')};
+  --color-surface-alt: #{map.get($palette, 'surface-alt')};
+  --color-footer-bg: #{map.get($palette, 'ink')};
+
+  /* footer 上的文字。
+     footer 是**固定的深色品牌区** —— 四套主题的 --color-footer-bg 都是深色，
+     所以这里的文字也必须固定用浅色。
+
+     不能跟着 --color-text-primary 走：它在浅色主题下是深色，
+     深字配深底会直接看不见（"解愠 · AI 心理健康助手"整行消失）。
+     也不能用 --color-text-inverse：那个是给蓝色按钮用的，在夜间/星空下反而是深色。
+
+     所以这里**故意只定义一次、不按主题覆盖** —— 底色不变，字色就没理由变。 */
+  --color-footer-text: #FBF9F4;
+  --color-footer-text-muted: rgba(251, 249, 244, 0.66);
+
+  /* 色彩 · 文字 */
+  --color-text-primary: #{map.get($palette, 'ink')};
+  --color-text-secondary: #{map.get($palette, 'ink-soft')};
+  --color-text-muted: #{map.get($palette, 'ink-muted')};
+  --color-text-inverse: #FBF9F4;
+
+  /* 色彩 · 品牌 */
+  --color-primary: #{map.get($palette, 'sage')};
+  --color-primary-deep: #{map.get($palette, 'sage-deep')};
+  --color-accent: #{map.get($palette, 'coral')};
+  --color-accent-deep: #{map.get($palette, 'coral-deep')};
+  --color-sand: #{map.get($palette, 'sand')};
+
+  /* 色彩 · 语义（graphic 用于图形，-text 用于小号文字，保证对比度） */
+  --color-success: #6FA46F;
+  --color-success-text: #4E7A50;
+  --color-warning: #D9974E;
+  --color-warning-text: #8F5A20;
+  --color-danger: #C96F5D;
+  --color-danger-text: #B4573F;
+  --color-info: #8A9BA8;
+  --color-info-text: #5E7080;
+
+  /* 色彩 · 边框与淡彩底 */
+  --color-border: #{map.get($palette, 'border')};
+  --color-border-light: #{map.get($palette, 'border-light')};
+  --tint-primary: rgba(122, 158, 126, 0.12);
+  --tint-primary-strong: rgba(122, 158, 126, 0.35);
+  --tint-accent: rgba(232, 146, 124, 0.12);
+  --tint-accent-strong: rgba(201, 111, 82, 0.28);
+  --tint-sand: rgba(217, 185, 140, 0.22);
+  --tint-warning: rgba(217, 151, 78, 0.14);
+  --tint-danger: rgba(201, 111, 93, 0.12);
+  --tint-info: rgba(138, 155, 168, 0.16);
+  --tint-inverse: rgba(255, 255, 255, 0.14);
+
+  /* 图片上的文字与遮罩（固定深色遮罩，不随主题翻转） */
+  --color-on-media: #FFFFFF;
+  --color-on-media-soft: rgba(255, 255, 255, 0.9);
+  --media-scrim: rgba(40, 36, 32, 0.62);
+  --media-scrim-strong: rgba(40, 36, 32, 0.9);
+
+  /* 代码块（保持深色底，任何主题下均可读） */
+  --color-code-bg: #2E2A26;
+  --color-code-text: #F3EDE4;
+
+  /* 加载遮罩（v-loading）：暖白半透明，避免浅色页面上出现深色闪屏 */
+  --color-loading-mask: rgba(255, 253, 249, 0.8);
+
+  /* 字体（中文系统字体栈；标题层级靠字号与颜色深浅区分） */
+  --font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Source Han Sans SC',
+    'Noto Sans CJK SC', 'Segoe UI', Roboto, sans-serif;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600; /* 全站标题字重上限 */
+
+  /* 字号阶梯 */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 20px;
+  --text-3xl: 24px;
+  --text-4xl: 28px;
+  --text-hero: clamp(2rem, 4vw, 2.5rem);
+
+  /* 行高 */
+  --leading-tight: 1.35;
+  --leading-normal: 1.7;
+  --leading-loose: 1.9;
+
+  /* 间距（4px 基数） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* 圆角（上限 16px；50% 仅用于圆形元素） */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+
+  /* 阴影（仅暖灰单层柔影，禁止彩色 glow） */
+  --shadow-soft: 0 1px 4px rgba(62, 58, 54, 0.05);
+  --shadow-card: 0 4px 16px rgba(62, 58, 54, 0.07);
+  --shadow-pop: 0 8px 24px rgba(62, 58, 54, 0.10);
+  --focus-ring: 0 0 0 3px rgba(122, 158, 126, 0.22);
+
+  /* 动效（仅 transform / opacity，150–250ms） */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+  --ease-out: cubic-bezier(0.25, 0.6, 0.3, 1);
+}
+
+/* ============================================================
+   Element Plus 变量覆盖 · 日间
+   用 html:root（特异性 0,1,1）确保压过 Element Plus 按需注入的
+   base 样式（:root，0,1,0），与样式注入顺序解耦
+   ============================================================ */
+html:root {
+  /* 品牌色阶梯 */
+  --el-color-primary: #7A9E7E;
+  --el-color-primary-dark-2: #577A5A;
+  --el-color-primary-light-3: #97B49A;
+  --el-color-primary-light-5: #B4CBB6;
+  --el-color-primary-light-7: #D0E2D2;
+  --el-color-primary-light-8: #DDE9DE;
+  --el-color-primary-light-9: #EDF3ED;
+
+  --el-color-success: #6FA46F;
+  --el-color-success-dark-2: #4E7A50;
+  --el-color-success-light-3: #93BA93;
+  --el-color-success-light-5: #B3D0B3;
+  --el-color-success-light-7: #CFE4CF;
+  --el-color-success-light-8: #DDEDDC;
+  --el-color-success-light-9: #ECF5EC;
+
+  --el-color-warning: #C98A3D;
+  --el-color-warning-dark-2: #8F5A20;
+  --el-color-warning-light-3: #D8AB72;
+  --el-color-warning-light-5: #E3C39D;
+  --el-color-warning-light-7: #EEDAC2;
+  --el-color-warning-light-8: #F4E6D6;
+  --el-color-warning-light-9: #F9F1E7;
+
+  --el-color-danger: #B4573F;
+  --el-color-danger-dark-2: #8F4632;
+  --el-color-danger-light-3: #C98572;
+  --el-color-danger-light-5: #DBAE9F;
+  --el-color-danger-light-7: #EACDC4;
+  --el-color-danger-light-8: #F1DDD7;
+  --el-color-danger-light-9: #F7EDE9;
+
+  --el-color-error: #B4573F;
+  --el-color-error-dark-2: #8F4632;
+  --el-color-error-light-3: #C98572;
+  --el-color-error-light-5: #DBAE9F;
+  --el-color-error-light-7: #EACDC4;
+  --el-color-error-light-8: #F1DDD7;
+  --el-color-error-light-9: #F7EDE9;
+
+  --el-color-info: #8A9BA8;
+  --el-color-info-dark-2: #5E7080;
+  --el-color-info-light-3: #A9B8C2;
+  --el-color-info-light-5: #C2CDD5;
+  --el-color-info-light-7: #DAE1E7;
+  --el-color-info-light-8: #E5EAEE;
+  --el-color-info-light-9: #EFF3F5;
+
+  /* 面板 / 文字 / 边框 / 填充 */
+  --el-bg-color: #FFFDF9;
+  --el-bg-color-page: #FAF7F2;
+  --el-bg-color-overlay: #FFFDF9;
+  --el-text-color-primary: #3E3A36;
+  --el-text-color-regular: #6B645C;
+  --el-text-color-secondary: #928A80;
+  --el-text-color-placeholder: #AFA69B;
+  --el-text-color-disabled: #C4BCB1;
+  --el-border-color: #E5DCCE;
+  --el-border-color-light: #EDE5D8;
+  --el-border-color-lighter: #F1EAE0;
+  --el-border-color-extra-light: #F5F0E8;
+  --el-fill-color: #F3EDE4;
+  --el-fill-color-light: #F6F1E8;
+  --el-fill-color-lighter: #F9F5EF;
+  --el-fill-color-extra-light: #FBF8F3;
+  --el-fill-color-blank: #FFFDF9;
+  --el-fill-color-dark: #EDE5D8;
+  --el-fill-color-darker: #E5DCCE;
+
+  /* 圆角 / 阴影 / 字体 */
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-border-radius-round: 16px;
+  --el-box-shadow: 0 8px 24px rgba(62, 58, 54, 0.10);
+  --el-box-shadow-light: 0 4px 16px rgba(62, 58, 54, 0.07);
+  --el-box-shadow-lighter: 0 1px 4px rgba(62, 58, 54, 0.05);
+  --el-font-family: var(--font-family);
+  --el-mask-color: rgba(62, 58, 54, 0.45);
+  --el-mask-color-extra-light: rgba(62, 58, 54, 0.25);
+}
+
+/* ============================================================
+   主题换肤：同一批语义变量按主题重映射
+   （:root[data-theme=…] 特异性高于 Element Plus 的 html.dark）
+   ============================================================ */
+
+/* ---------- 夜间：暖炭棕 ---------- */
+:root[data-theme='night'] {
+  --color-bg: #211D19;
+  --color-bg-soft: #191613;
+  --color-surface: #2B2620;
+  --color-surface-alt: #332D26;
+  --color-footer-bg: #191613;
+
+  --color-text-primary: #EAE3D8;
+  --color-text-secondary: #B9AFA2;
+  --color-text-muted: #8F857A;
+  --color-text-inverse: #3E3A36;
+
+  --color-primary: #93B397;
+  --color-primary-deep: #A9C3AC;
+  --color-accent: #E89B87;
+  --color-accent-deep: #EFB3A2;
+  --color-sand: #D9B98C;
+
+  --color-success: #93B397;
+  --color-success-text: #A9C3AC;
+  --color-warning: #D9A25E;
+  --color-warning-text: #E5B67F;
+  --color-danger: #D08370;
+  --color-danger-text: #E09C8B;
+  --color-info: #8FA3B5;
+  --color-info-text: #A9BAC8;
+
+  --color-border: rgba(234, 227, 216, 0.16);
+  --color-border-light: rgba(234, 227, 216, 0.10);
+  --tint-primary: rgba(147, 179, 151, 0.16);
+  --tint-primary-strong: rgba(147, 179, 151, 0.4);
+  --tint-accent: rgba(232, 155, 135, 0.16);
+  --tint-accent-strong: rgba(232, 155, 135, 0.35);
+  --tint-sand: rgba(217, 185, 140, 0.18);
+  --tint-warning: rgba(217, 162, 94, 0.16);
+  --tint-danger: rgba(208, 131, 112, 0.16);
+  --tint-info: rgba(143, 163, 181, 0.18);
+  --tint-inverse: rgba(255, 255, 255, 0.08);
+
+  --shadow-soft: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --focus-ring: 0 0 0 3px rgba(147, 179, 151, 0.3);
+
+  /* Element Plus 夜间面板 */
+  --el-color-primary: #93B397;
+  --el-color-primary-dark-2: #A9C3AC;
+  --el-color-primary-light-3: rgba(147, 179, 151, 0.7);
+  --el-color-primary-light-5: rgba(147, 179, 151, 0.45);
+  --el-color-primary-light-7: rgba(147, 179, 151, 0.28);
+  --el-color-primary-light-8: rgba(147, 179, 151, 0.2);
+  --el-color-primary-light-9: rgba(147, 179, 151, 0.13);
+  --el-bg-color: #2B2620;
+  --el-bg-color-page: #211D19;
+  --el-bg-color-overlay: #332D26;
+  --el-text-color-primary: #EAE3D8;
+  --el-text-color-regular: #B9AFA2;
+  --el-text-color-secondary: #8F857A;
+  --el-text-color-placeholder: #7A7066;
+  --el-text-color-disabled: #6B6259;
+  --el-border-color: rgba(234, 227, 216, 0.18);
+  --el-border-color-light: rgba(234, 227, 216, 0.13);
+  --el-border-color-lighter: rgba(234, 227, 216, 0.09);
+  --el-border-color-extra-light: rgba(234, 227, 216, 0.07);
+  --el-fill-color: #332D26;
+  --el-fill-color-light: #38322A;
+  --el-fill-color-lighter: #3D372F;
+  --el-fill-color-extra-light: #423B33;
+  --el-fill-color-blank: #2B2620;
+  --el-fill-color-dark: #2E2822;
+  --el-fill-color-darker: #262119;
+  --el-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --el-box-shadow-light: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --el-box-shadow-lighter: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --el-mask-color: rgba(15, 12, 10, 0.6);
+
+  /* 夜间加载遮罩：贴合暖炭棕底色 */
+  --color-loading-mask: rgba(33, 29, 25, 0.65);
+}
+
+/* ---------- 星空：深夜蓝（纯色，无紫蓝渐变） ---------- */
+:root[data-theme='starry'] {
+  --color-bg: #1D2433;
+  --color-bg-soft: #161C29;
+  --color-surface: #262E40;
+  --color-surface-alt: #2E3750;
+  --color-footer-bg: #161C29;
+
+  --color-text-primary: #E4E8F1;
+  --color-text-secondary: #B4BCCB;
+  --color-text-muted: #8791A3;
+  --color-text-inverse: #232A3A;
+
+  --color-primary: #9DBB9F;
+  --color-primary-deep: #B2CCB4;
+  --color-accent: #E8A18D;
+  --color-accent-deep: #EFB7A6;
+  --color-sand: #D9B98C;
+
+  --color-success: #9DBB9F;
+  --color-success-text: #B2CCB4;
+  --color-warning: #D9A96A;
+  --color-warning-text: #E5BE8B;
+  --color-danger: #D6897A;
+  --color-danger-text: #E2A194;
+  --color-info: #93A5C4;
+  --color-info-text: #AAB9D2;
+
+  --color-border: rgba(190, 200, 220, 0.18);
+  --color-border-light: rgba(190, 200, 220, 0.11);
+  --tint-primary: rgba(157, 187, 159, 0.16);
+  --tint-primary-strong: rgba(157, 187, 159, 0.4);
+  --tint-accent: rgba(232, 161, 141, 0.16);
+  --tint-accent-strong: rgba(232, 161, 141, 0.35);
+  --tint-sand: rgba(217, 185, 140, 0.18);
+  --tint-warning: rgba(217, 169, 106, 0.16);
+  --tint-danger: rgba(214, 137, 122, 0.16);
+  --tint-info: rgba(147, 165, 196, 0.18);
+  --tint-inverse: rgba(255, 255, 255, 0.08);
+
+  --shadow-soft: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --focus-ring: 0 0 0 3px rgba(157, 187, 159, 0.3);
+
+  --el-color-primary: #9DBB9F;
+  --el-color-primary-dark-2: #B2CCB4;
+  --el-color-primary-light-3: rgba(157, 187, 159, 0.7);
+  --el-color-primary-light-5: rgba(157, 187, 159, 0.45);
+  --el-color-primary-light-7: rgba(157, 187, 159, 0.28);
+  --el-color-primary-light-8: rgba(157, 187, 159, 0.2);
+  --el-color-primary-light-9: rgba(157, 187, 159, 0.13);
+  --el-bg-color: #262E40;
+  --el-bg-color-page: #1D2433;
+  --el-bg-color-overlay: #2E3750;
+  --el-text-color-primary: #E4E8F1;
+  --el-text-color-regular: #B4BCCB;
+  --el-text-color-secondary: #8791A3;
+  --el-text-color-placeholder: #727D91;
+  --el-text-color-disabled: #626D80;
+  --el-border-color: rgba(190, 200, 220, 0.2);
+  --el-border-color-light: rgba(190, 200, 220, 0.14);
+  --el-border-color-lighter: rgba(190, 200, 220, 0.1);
+  --el-border-color-extra-light: rgba(190, 200, 220, 0.08);
+  --el-fill-color: #2E3750;
+  --el-fill-color-light: #333D57;
+  --el-fill-color-lighter: #394460;
+  --el-fill-color-extra-light: #3E4A69;
+  --el-fill-color-blank: #262E40;
+  --el-fill-color-dark: #2A3348;
+  --el-fill-color-darker: #232B3D;
+  --el-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --el-box-shadow-light: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --el-box-shadow-lighter: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --el-mask-color: rgba(10, 14, 22, 0.6);
+
+  /* 星空加载遮罩：贴合深夜蓝底色 */
+  --color-loading-mask: rgba(29, 36, 51, 0.65);
+}
+
+/* ---------- 森林：暖绿米（浅色变体） ---------- */
+:root[data-theme='forest'] {
+  --color-bg: #F4F5EC;
+  --color-bg-soft: #EAECD9;
+  --color-surface: #FDFEF8;
+  --color-surface-alt: #F1F3E3;
+  --color-footer-bg: #35392F;
+
+  --color-text-primary: #35392F;
+  --color-text-secondary: #565B4C;
+  --color-text-muted: #7E8471;
+
+  --color-primary: #6E9A72;
+  --color-primary-deep: #587F5C;
+  --color-accent: #D98066;
+  --color-accent-deep: #BC6750;
+
+  --color-border: #DDE1C8;
+  --color-border-light: #E6E9D6;
+  --tint-primary: rgba(110, 154, 114, 0.13);
+  --tint-primary-strong: rgba(110, 154, 114, 0.36);
+  --tint-accent: rgba(217, 128, 102, 0.13);
+  --tint-accent-strong: rgba(188, 103, 80, 0.28);
+
+  --el-color-primary: #6E9A72;
+  --el-color-primary-dark-2: #587F5C;
+  --el-color-primary-light-3: #8FB493;
+  --el-color-primary-light-5: #AFC9B2;
+  --el-color-primary-light-7: #CDDECF;
+  --el-color-primary-light-8: #DCE8DD;
+  --el-color-primary-light-9: #EBF2EB;
+  --el-bg-color-page: #F4F5EC;
+}
