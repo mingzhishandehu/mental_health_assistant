@@ -46,9 +46,46 @@ export const getMyEmotionDiaryPage = (params) => {
     return service.get('/emotion-diary/my/page', { params })
 }
 
+/** 长期记忆：只返回当前登录用户自己的记忆 */
+export const getMyMemories = () => {
+    return service.get('/memory')
+}
+
+export const deleteMyMemory = (memoryId) => {
+    return service.delete(`/memory/${memoryId}`)
+}
+
+/** 删除自己的情绪日记。后端会再次校验记录归属。 */
+export const deleteMyEmotionDiary = (diaryId) => {
+    return service.delete(`/emotion-diary/${diaryId}`)
+}
+
+/** 查看与本人数据有关的管理员访问记录（不返回敏感内容） */
+export const getMyAccessLogs = () => {
+    return service.get('/privacy/access-logs')
+}
+
+export const getPrivacyConsent = () => service.get('/privacy/consent')
+export const savePrivacyConsent = (accepted, policyVersion) =>
+    service.post('/privacy/consent', { accepted, policyVersion })
+export const getPrivacyPolicy = () => service.get('/privacy/policy')
+export const getCrisisResources = () => service.get('/privacy/crisis-resources')
+export const deleteAccount = () => service.delete('/privacy/account')
+
 /** 修改自己的昵称（只影响展示名，不动用户名） */
-export const updateNickname = (nickname) => {
-    return service.put('/user/nickname', { nickname })
+export const updateNickname = async (nickname) => {
+    const result = await service.put('/user/nickname', { nickname })
+    let currentUser = {}
+    try {
+        currentUser = JSON.parse(localStorage.getItem('userInfo') || '{}') || {}
+    } catch {
+        currentUser = {}
+    }
+    localStorage.setItem('userInfo', JSON.stringify({
+        ...currentUser,
+        nickname: result?.nickname ?? nickname.trim(),
+    }))
+    return result
 }
 
 export const getKnowledgeList = (params) => {

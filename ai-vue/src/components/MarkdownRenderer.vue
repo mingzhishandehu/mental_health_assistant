@@ -19,11 +19,26 @@ const props = defineProps({
 })
 
 // 简单的Markdown渲染器
+const escapeHtml = (value) => value
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;')
+
+// 链接只放行 http(s)、mailto、tel 和站内路径；javascript: 等危险协议退化为纯文本
+const safeHref = (url) => {
+  const trimmed = url.trim()
+  if (/^(https?:|mailto:|tel:)/i.test(trimmed)) return trimmed
+  if (/^[/#]/.test(trimmed)) return trimmed
+  return null
+}
+
 const renderedContent = computed(() => {
   let html = props.content
 
-  // 转义HTML标签（防止XSS）
-  html = html.replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  // 先整体转义再生成任何标签（防止 XSS，包括属性注入）
+  html = escapeHtml(html)
 
   // 处理代码块（```）
   html = html.replace(/```(\w+)?\n([\s\S]*?)\n```/g, (match, lang, code) => {
@@ -45,7 +60,12 @@ const renderedContent = computed(() => {
   html = html.replace(/^# (.*$)/gm, '<h1>$1</h1>')
 
   // 处理链接
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, text, url) => {
+    const href = safeHref(url)
+    return href
+      ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`
+      : text
+  })
 
   // 处理无序列表
   html = html.replace(/^- (.*)$/gm, '<li>$1</li>')

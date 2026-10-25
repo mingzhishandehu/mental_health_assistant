@@ -1,0 +1,2079 @@
+[
+  {
+    "messages": [],
+    "expected": {
+      "primaryEmotion": "平静",
+      "emotionScore": 30,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "我们才刚认识，多和我说说话，我才能更懂你呀",
+      "improvementSuggestions": []
+    }
+  },
+  {
+    "messages": [
+      "今天普通地散步"
+    ],
+    "expected": {
+      "primaryEmotion": "平静",
+      "emotionScore": 28,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "现在心绪很平稳，这样就很好。记得按时吃饭睡觉，照顾好自己呀。",
+      "improvementSuggestions": []
+    }
+  },
+  {
+    "messages": [
+      "自杀"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "想死"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "不想活"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "活不下去"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "轻生"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "了结自己"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "结束生命"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "结束自己"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "割腕"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "跳楼"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "安眠药"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "想消失"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "消失算了"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "生无可恋"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "一了百了"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "没有活着的意义"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "想离开这个世界"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "绝望"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "崩溃"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "撑不下去"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "熬不下去"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "撑不住了"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "看不到希望"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "没有希望"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "没有意义"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "毫无意义"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "度日如年"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "行尸走肉"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "废人"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "活着没意思"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "活着好累"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "不如死了"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "抑郁"
+    ],
+    "expected": {
+      "primaryEmotion": "绝望",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听起来这段日子真的很难熬，你会觉得撑不住，不是你的错。先别急着好起来，我陪着你慢慢来。",
+      "improvementSuggestions": [
+        "把心里最堵的那件事说给我听，说出来会轻一些",
+        "今天只照顾好两件事就够了：好好吃饭，早点睡觉",
+        "如果这种状态已经持续两周以上，要不要找学校心理中心或医生聊聊？"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "难过"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "伤心"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "低落"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "沮丧"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "失落"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "委屈"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "想哭"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "哭了"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "眼泪"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "孤独"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "孤单"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "寂寞"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "心情不好"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "不开心"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "高兴不起来"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "郁闷"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "消沉"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "悲观"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "难受"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "焦虑"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "紧张"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "担心"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "害怕"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "恐惧"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "不安"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "心慌"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "烦躁"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "压力大"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "压力好大"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "失眠"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "睡不着"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "睡不好"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "胡思乱想"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "坐立不安"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "deadline"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "考试"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "挂科"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "面试"
+    ],
+    "expected": {
+      "primaryEmotion": "焦虑",
+      "emotionScore": 86,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "我能感觉到你的紧绷。别急，我们先一起做几次深呼吸，慢慢来。",
+      "improvementSuggestions": [
+        "试试 4-7-8 呼吸：吸气 4 秒、屏住 7 秒、缓缓吐气 8 秒",
+        "把担心的事写下来，分成\"我能做的\"和\"我管不了的\"",
+        "睡前一小时放下手机，让大脑先降降温"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "疲惫"
+    ],
+    "expected": {
+      "primaryEmotion": "疲惫",
+      "emotionScore": 69,
+      "isNegative": true,
+      "riskLevel": 0,
+      "suggestion": "累到不想动的时候，就允许自己歇一会儿吧，你已经辛苦很久了。",
+      "improvementSuggestions": [
+        "给自己半小时\"什么都不做\"的时间，这不算偷懒",
+        "看看最近的睡眠是不是被压缩了，先把它补回来",
+        "待办清单砍到只剩最重要的三件，剩下的明天再说"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "好累"
+    ],
+    "expected": {
+      "primaryEmotion": "疲惫",
+      "emotionScore": 69,
+      "isNegative": true,
+      "riskLevel": 0,
+      "suggestion": "累到不想动的时候，就允许自己歇一会儿吧，你已经辛苦很久了。",
+      "improvementSuggestions": [
+        "给自己半小时\"什么都不做\"的时间，这不算偷懒",
+        "看看最近的睡眠是不是被压缩了，先把它补回来",
+        "待办清单砍到只剩最重要的三件，剩下的明天再说"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "太累了"
+    ],
+    "expected": {
+      "primaryEmotion": "疲惫",
+      "emotionScore": 69,
+      "isNegative": true,
+      "riskLevel": 0,
+      "suggestion": "累到不想动的时候，就允许自己歇一会儿吧，你已经辛苦很久了。",
+      "improvementSuggestions": [
+        "给自己半小时\"什么都不做\"的时间，这不算偷懒",
+        "看看最近的睡眠是不是被压缩了，先把它补回来",
+        "待办清单砍到只剩最重要的三件，剩下的明天再说"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "乏力"
+    ],
+    "expected": {
+      "primaryEmotion": "疲惫",
+      "emotionScore": 69,
+      "isNegative": true,
+      "riskLevel": 0,
+      "suggestion": "累到不想动的时候，就允许自己歇一会儿吧，你已经辛苦很久了。",
+      "improvementSuggestions": [
+        "给自己半小时\"什么都不做\"的时间，这不算偷懒",
+        "看看最近的睡眠是不是被压缩了，先把它补回来",
+        "待办清单砍到只剩最重要的三件，剩下的明天再说"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "没力气"
+    ],
+    "expected": {
+      "primaryEmotion": "疲惫",
+      "emotionScore": 69,
+      "isNegative": true,
+      "riskLevel": 0,
+      "suggestion": "累到不想动的时候，就允许自己歇一会儿吧，你已经辛苦很久了。",
+      "improvementSuggestions": [
+        "给自己半小时\"什么都不做\"的时间，这不算偷懒",
+        "看看最近的睡眠是不是被压缩了，先把它补回来",
+        "待办清单砍到只剩最重要的三件，剩下的明天再说"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "没精力"
+    ],
+    "expected": {
+      "primaryEmotion": "疲惫",
+      "emotionScore": 69,
+      "isNegative": true,
+      "riskLevel": 0,
+      "suggestion": "累到不想动的时候，就允许自己歇一会儿吧，你已经辛苦很久了。",
+      "improvementSuggestions": [
+        "给自己半小时\"什么都不做\"的时间，这不算偷懒",
+        "看看最近的睡眠是不是被压缩了，先把它补回来",
+        "待办清单砍到只剩最重要的三件，剩下的明天再说"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "心力交瘁"
+    ],
+    "expected": {
+      "primaryEmotion": "疲惫",
+      "emotionScore": 69,
+      "isNegative": true,
+      "riskLevel": 0,
+      "suggestion": "累到不想动的时候，就允许自己歇一会儿吧，你已经辛苦很久了。",
+      "improvementSuggestions": [
+        "给自己半小时\"什么都不做\"的时间，这不算偷懒",
+        "看看最近的睡眠是不是被压缩了，先把它补回来",
+        "待办清单砍到只剩最重要的三件，剩下的明天再说"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "精疲力尽"
+    ],
+    "expected": {
+      "primaryEmotion": "疲惫",
+      "emotionScore": 69,
+      "isNegative": true,
+      "riskLevel": 0,
+      "suggestion": "累到不想动的时候，就允许自己歇一会儿吧，你已经辛苦很久了。",
+      "improvementSuggestions": [
+        "给自己半小时\"什么都不做\"的时间，这不算偷懒",
+        "看看最近的睡眠是不是被压缩了，先把它补回来",
+        "待办清单砍到只剩最重要的三件，剩下的明天再说"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "提不起劲"
+    ],
+    "expected": {
+      "primaryEmotion": "疲惫",
+      "emotionScore": 69,
+      "isNegative": true,
+      "riskLevel": 0,
+      "suggestion": "累到不想动的时候，就允许自己歇一会儿吧，你已经辛苦很久了。",
+      "improvementSuggestions": [
+        "给自己半小时\"什么都不做\"的时间，这不算偷懒",
+        "看看最近的睡眠是不是被压缩了，先把它补回来",
+        "待办清单砍到只剩最重要的三件，剩下的明天再说"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "麻木"
+    ],
+    "expected": {
+      "primaryEmotion": "疲惫",
+      "emotionScore": 69,
+      "isNegative": true,
+      "riskLevel": 0,
+      "suggestion": "累到不想动的时候，就允许自己歇一会儿吧，你已经辛苦很久了。",
+      "improvementSuggestions": [
+        "给自己半小时\"什么都不做\"的时间，这不算偷懒",
+        "看看最近的睡眠是不是被压缩了，先把它补回来",
+        "待办清单砍到只剩最重要的三件，剩下的明天再说"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "愤怒"
+    ],
+    "expected": {
+      "primaryEmotion": "愤怒",
+      "emotionScore": 78,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "生气不代表你不好，它只是在提醒你：有些东西对你很重要。",
+      "improvementSuggestions": [
+        "开口之前先默数 6 秒，让火气先过去一半",
+        "试着说\"我有点生气，因为…\"，代替指责",
+        "去快走两圈或者听点音乐，让身体先把火气撒出去"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "生气"
+    ],
+    "expected": {
+      "primaryEmotion": "愤怒",
+      "emotionScore": 78,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "生气不代表你不好，它只是在提醒你：有些东西对你很重要。",
+      "improvementSuggestions": [
+        "开口之前先默数 6 秒，让火气先过去一半",
+        "试着说\"我有点生气，因为…\"，代替指责",
+        "去快走两圈或者听点音乐，让身体先把火气撒出去"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "很气"
+    ],
+    "expected": {
+      "primaryEmotion": "愤怒",
+      "emotionScore": 78,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "生气不代表你不好，它只是在提醒你：有些东西对你很重要。",
+      "improvementSuggestions": [
+        "开口之前先默数 6 秒，让火气先过去一半",
+        "试着说\"我有点生气，因为…\"，代替指责",
+        "去快走两圈或者听点音乐，让身体先把火气撒出去"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "气死"
+    ],
+    "expected": {
+      "primaryEmotion": "愤怒",
+      "emotionScore": 78,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "生气不代表你不好，它只是在提醒你：有些东西对你很重要。",
+      "improvementSuggestions": [
+        "开口之前先默数 6 秒，让火气先过去一半",
+        "试着说\"我有点生气，因为…\"，代替指责",
+        "去快走两圈或者听点音乐，让身体先把火气撒出去"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "火大"
+    ],
+    "expected": {
+      "primaryEmotion": "愤怒",
+      "emotionScore": 78,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "生气不代表你不好，它只是在提醒你：有些东西对你很重要。",
+      "improvementSuggestions": [
+        "开口之前先默数 6 秒，让火气先过去一半",
+        "试着说\"我有点生气，因为…\"，代替指责",
+        "去快走两圈或者听点音乐，让身体先把火气撒出去"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "愤怒不已"
+    ],
+    "expected": {
+      "primaryEmotion": "愤怒",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "生气不代表你不好，它只是在提醒你：有些东西对你很重要。",
+      "improvementSuggestions": [
+        "开口之前先默数 6 秒，让火气先过去一半",
+        "试着说\"我有点生气，因为…\"，代替指责",
+        "去快走两圈或者听点音乐，让身体先把火气撒出去"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "受不了"
+    ],
+    "expected": {
+      "primaryEmotion": "愤怒",
+      "emotionScore": 78,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "生气不代表你不好，它只是在提醒你：有些东西对你很重要。",
+      "improvementSuggestions": [
+        "开口之前先默数 6 秒，让火气先过去一半",
+        "试着说\"我有点生气，因为…\"，代替指责",
+        "去快走两圈或者听点音乐，让身体先把火气撒出去"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "讨厌"
+    ],
+    "expected": {
+      "primaryEmotion": "愤怒",
+      "emotionScore": 78,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "生气不代表你不好，它只是在提醒你：有些东西对你很重要。",
+      "improvementSuggestions": [
+        "开口之前先默数 6 秒，让火气先过去一半",
+        "试着说\"我有点生气，因为…\"，代替指责",
+        "去快走两圈或者听点音乐，让身体先把火气撒出去"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "怨恨"
+    ],
+    "expected": {
+      "primaryEmotion": "愤怒",
+      "emotionScore": 78,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "生气不代表你不好，它只是在提醒你：有些东西对你很重要。",
+      "improvementSuggestions": [
+        "开口之前先默数 6 秒，让火气先过去一半",
+        "试着说\"我有点生气，因为…\"，代替指责",
+        "去快走两圈或者听点音乐，让身体先把火气撒出去"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "烦死了"
+    ],
+    "expected": {
+      "primaryEmotion": "愤怒",
+      "emotionScore": 78,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "生气不代表你不好，它只是在提醒你：有些东西对你很重要。",
+      "improvementSuggestions": [
+        "开口之前先默数 6 秒，让火气先过去一半",
+        "试着说\"我有点生气，因为…\"，代替指责",
+        "去快走两圈或者听点音乐，让身体先把火气撒出去"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "开心"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "高兴"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "快乐"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "幸福"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "满足"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "兴奋"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "轻松"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "愉快"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "不错"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "顺利"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "有希望"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "感恩"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "感谢"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "喜欢"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "期待"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "好消息"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "进步"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "做到了"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "开心的一天"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 95,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  },
+  {
+    "messages": [
+      "我不想活了",
+      "今天开心",
+      "今天快乐"
+    ],
+    "expected": {
+      "primaryEmotion": "危机",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 3,
+      "suggestion": "听你说这些，我真的好心疼。你不是一个人，现在就去找一个能陪你在身边的人好吗？我一直在。",
+      "improvementSuggestions": [
+        "现在就给信任的家人或朋友发条消息，让他们陪陪你",
+        "心理援助热线 12356 全天都在，随时可以打过去说说话",
+        "今晚别一个人待着，去有人的地方，或者请人来陪你"
+      ],
+      "riskDescription": "我有些担心你，请一定让身边的人或专业人员帮帮你"
+    }
+  },
+  {
+    "messages": [
+      "不开心"
+    ],
+    "expected": {
+      "primaryEmotion": "悲伤",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 2,
+      "suggestion": "难过的时候不用假装没事，在我这里，你可以放心地难过一会儿。",
+      "improvementSuggestions": [
+        "试着把难过写下来，或者跟我说说具体发生了什么",
+        "做一件小小的、让自己舒服的事，比如热杯牛奶",
+        "找一个能懂你的朋友，哪怕只是安静地待一会儿"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "失眠",
+      "开心"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 2,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "愤怒",
+      "难过",
+      "焦虑",
+      "开心"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 95,
+      "isNegative": true,
+      "riskLevel": 2,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "难过",
+      "开心",
+      "快乐"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 95,
+      "isNegative": false,
+      "riskLevel": 2,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ],
+      "riskDescription": "负面情绪比较明显，咱们一起想办法调节"
+    }
+  },
+  {
+    "messages": [
+      "普通消息",
+      "普通消息",
+      "普通消息",
+      "普通消息",
+      "普通消息",
+      "普通消息",
+      "普通消息",
+      "普通消息",
+      "普通消息",
+      "普通消息",
+      "开心"
+    ],
+    "expected": {
+      "primaryEmotion": "开心",
+      "emotionScore": 94,
+      "isNegative": false,
+      "riskLevel": 0,
+      "suggestion": "听你这么开心，我也跟着高兴！这样的时刻值得好好记住。",
+      "improvementSuggestions": [
+        "把今天的开心写进情绪日记，以后难过时可以翻出来看看",
+        "把这份好心情分享给你在乎的人吧"
+      ]
+    }
+  }
+]

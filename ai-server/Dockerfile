@@ -1,18 +1,15 @@
-# ---------- 构建阶段：全量依赖 + TypeScript 编译 ----------
-FROM node:22-alpine AS build
+# Spring Boot backend: Maven build followed by a small Java runtime image.
+FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
-COPY tsconfig.json ./
+COPY pom.xml .
+RUN mvn -q -DskipTests dependency:go-offline
 COPY src ./src
-RUN npm run build
+COPY sql ./sql
+RUN mvn -q -DskipTests package
 
-# ---------- 运行阶段：只带生产依赖与编译产物 ----------
-FROM node:22-alpine
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
-ENV NODE_ENV=production
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
-COPY --from=build /app/dist ./dist
+ENV TZ=Asia/Shanghai
+COPY --from=build /app/target/ai-server.jar /app/app.jar
 EXPOSE 1236
-CMD ["node", "dist/index.js"]
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

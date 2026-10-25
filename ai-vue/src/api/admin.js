@@ -20,8 +20,8 @@ export function uploadFile(file, businessInfo) {
     formData.append('businessId', businessInfo.businessId)
     formData.append('businessField', 'cover')
 
-    return service.post('/file/upload', formData, {
-    })
+    // 覆盖全局 5s 超时：上传走慢网络时 5s 必被掐断
+    return service.post('/file/upload', formData, { timeout: 60000 })
 }
 
 
@@ -49,8 +49,12 @@ export function getCrisisAlertMessages(alertId) {
     return service.get(`/crisis/alerts/${alertId}/messages`)
 }
 
-export function handleCrisisAlert(alertId) {
-    return service.put(`/crisis/alerts/${alertId}/handle`)
+/**
+ * 标记已处理。
+ * @param {object} payload { note: 处理备注, referral: 转介记录 }
+ */
+export function handleCrisisAlert(alertId, payload = {}) {
+    return service.put(`/crisis/alerts/${alertId}/handle`, payload)
 }
 
 /** 撤回处理，把预警退回待处理 */
@@ -115,7 +119,8 @@ export function getAnalyticsOverview() {
 export function uploadKnowledgeDocument(file) {
     const formData = new FormData()
     formData.append('file', file)
-    return service.post('/knowledge-document/upload', formData)
+    // 文档可达 20MB，用更长的超时
+    return service.post('/knowledge-document/upload', formData, { timeout: 120000 })
 }
 
 export function knowledgeDocumentList() {

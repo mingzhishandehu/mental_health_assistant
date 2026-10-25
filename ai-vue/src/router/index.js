@@ -109,6 +109,13 @@ const frontendRoutes = [
                 }
             },
             {
+                path: 'memory',
+                component: () => import('@/views/memory.vue'),
+                meta: {
+                    requiresAuth: true
+                }
+            },
+            {
                 path: 'knowledge',
                 component: () => import('@/views/frontendKnowledge.vue')
             },

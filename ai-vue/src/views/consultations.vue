@@ -126,7 +126,7 @@ const viewSessionDetail = (row) => {
     sessionDetail.value = row
     getSessionDetail(row.id).then(res => {
         sessionMessages.value = res || []
-    }).finally(() => {
+    }).catch(() => { /* 拦截器已提示 */ }).finally(() => {
         loadingMessages.value = false
     })
 }
@@ -142,7 +142,7 @@ const handleSearch = () => {
         const { records, total } = res
         tableData.value = records || []
         pagination.total = total || 0
-    }).finally(() => {
+    }).catch(() => { /* 拦截器已提示 */ }).finally(() => {
         loading.value = false
     })
 }

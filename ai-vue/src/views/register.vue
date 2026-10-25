@@ -86,7 +86,6 @@ const formData = reactive({
     password: '',
     confirmPassword: '',
     gender: 0,
-    userType: 1,
     questionChoice: '',
     customQuestion: '',
     securityAnswer: ''
@@ -164,13 +163,12 @@ const submitForm = async (formEl) => {
         if (!valid) return
         loading.value = true
         try {
-            const payload = {
-                ...formData,
-                securityQuestion: formData.questionChoice === '自定义问题'
-                    ? formData.customQuestion.trim()
-                    : formData.questionChoice,
-                securityAnswer: formData.securityAnswer.trim()
-            }
+            // 用户角色由服务端决定，客户端不传 userType，防止自助注册成管理员
+            const { confirmPassword, questionChoice, customQuestion, ...payload } = formData
+            payload.securityQuestion = questionChoice === '自定义问题'
+                ? customQuestion.trim()
+                : questionChoice
+            payload.securityAnswer = payload.securityAnswer.trim()
             await register(payload)
             ElMessage.success('注册成功，请登录')
             router.push('/auth/login')

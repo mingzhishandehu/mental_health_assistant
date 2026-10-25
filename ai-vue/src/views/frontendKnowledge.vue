@@ -109,15 +109,17 @@
         getKnowledgeList(params).then(res => {
             articleList.value = res.records || []
             pagination.total = res.total || 0
-        }).finally(() => {
+        }).catch(() => { /* 拦截器已提示 */ }).finally(() => {
             listLoading.value = false
         })
     }
 
     import { fileBaseUrl } from '@/config/index.js'
+    import fallbackCover from '@/assets/images/book.png'
 
     const getImage = (url) => {
-        return url ? fileBaseUrl + url : 'https://file.itndedu.com/psychology_ai.png'
+        // 兜底图用本地资源，避免向第三方域名泄露访客信息
+        return url ? fileBaseUrl + url : fallbackCover
     }
 
     const handleChange = (page) => {
@@ -139,7 +141,7 @@
             size: 5
         }).then(res => {
             recommendList.value = (res.records || []).map((item, index) => ({ ...item, rank: index + 1 }))
-        }).finally(() => {
+        }).catch(() => { /* 拦截器已提示 */ }).finally(() => {
             recommendLoading.value = false
         })
     })

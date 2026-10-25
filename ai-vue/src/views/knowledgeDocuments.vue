@@ -13,12 +13,12 @@
                 class="upload-trigger"
             >
                 <el-button type="primary" :loading="uploading">
-                    <el-icon><Upload /></el-icon>
+                    <el-icon v-if="!uploading"><Upload /></el-icon>
                     <span>上传文档</span>
                 </el-button>
             </el-upload>
             <el-button :loading="loading" @click="load">
-                <el-icon><Refresh /></el-icon>
+                <el-icon v-if="!loading"><Refresh /></el-icon>
                 <span>刷新</span>
             </el-button>
             <span class="toolbar-hint">

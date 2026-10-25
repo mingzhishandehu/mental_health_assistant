@@ -66,6 +66,7 @@ import { useRouter } from 'vue-router'
 import { getKnowledgeDetail } from '@/api/frontend'
 import { dayjs } from 'element-plus'
 import { Avatar, List, View, Document, CollectionTag, ArrowLeft } from '@element-plus/icons-vue'
+import DOMPurify from 'dompurify'
 
 const iconUrl = new URL('@/assets/images/book.png', import.meta.url).href
 const router = useRouter()
@@ -89,7 +90,8 @@ const goBack = () => {
 
 const formatContent = (content) => {
   if (!content) return ''
-  let formatted = content
+  // 文章内容来自富文本编辑器，渲染前必须消毒，防止存储型 XSS
+  let formatted = DOMPurify.sanitize(content)
       .replace(/\n/g, '<br>')
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.*?)\*/g, '<em>$1</em>')
@@ -99,7 +101,7 @@ const formatContent = (content) => {
 onMounted(() => {
     getKnowledgeDetail(props.id).then(res => {
         articleDetail.value = res || {}
-    })
+    }).catch(() => { /* 拦截器已提示 */ })
 })
 </script>
 

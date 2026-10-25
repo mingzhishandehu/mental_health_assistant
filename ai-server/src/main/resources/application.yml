@@ -1,0 +1,45 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:mental_health_assistant}?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true}
+    username: ${DB_USER:${DB_USERNAME:root}}
+    password: ${DB_PASSWORD:}
+  sql:
+    init:
+      mode: never
+  ai:
+    openai:
+      chat:
+        options:
+          model: ${AI_MODEL:deepseek-flash}
+          tool-calling:
+            enabled: true
+        completions-path: /chat/completions
+      api-key: ${AI_API_KEY:${DEEPSEEK_API_KEY:${SILICONFLOW_API_KEY:disabled}}}
+      base-url: ${AI_BASE_URL:https://api.deepseek.com}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+
+server:
+  port: ${SERVER_PORT:1236}
+
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration: ${JWT_EXPIRATION:86400000}
+  refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+  header: Authorization
+  token-prefix: "Bearer "
+
+app:
+  schema-upgrade: ${AUTO_MIGRATE:${SCHEMA_UPGRADE:true}}
+  ai-enabled: ${AI_ENABLED:false}
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  upload-dir: ${UPLOAD_DIR:${user.dir}/uploads}
+  admin:
+    init: ${ADMIN_INIT:true}
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:}
+

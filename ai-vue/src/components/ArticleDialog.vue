@@ -55,7 +55,7 @@
         </el-form>
         <div v-if="btnPreview">
             <h3>内容预览</h3>
-            <div v-html="formData.content"></div>
+            <div v-html="DOMPurify.sanitize(formData.content || '')"></div>
         </div>
         <template #footer>
             <el-button @click="btnPreview = !btnPreview">{{ btnPreview ? '隐藏预览' : '预览效果' }}</el-button>
@@ -70,6 +70,7 @@ import { ElMessage } from 'element-plus'
 import { uploadFile, createArticle, updateArticle } from '@/api/admin'
 import { fileBaseUrl } from '@/config/index.js'
 import RichTextEditor from '@/components/RichTextEditor.vue'
+import DOMPurify from 'dompurify'
 
 const props = defineProps({
     modelValue: {

@@ -1,6 +1,6 @@
 /**
  * 全局类型定义
- * 与后端 ai-spingboot 的 DTO / 数据库 schema 一一对应：
+ * 与 Java 后端 DTO / 数据库 schema 一一对应：
  * - Result<T>            -> common/Result.java
  * - UserLoginResponse    -> DTO/response/UserLoginResponseDTO.java
  * - StreamChatSession    -> AiService/StructOutPut.java (record StreamChatSession)

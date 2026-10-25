@@ -1,13 +1,13 @@
 -- ============================================================================
 -- 解愠 · AI 心理健康助手 —— 数据库建库脚本（全量结构）
 --
--- 用途：在空库上一次性建立当前版本所需的全部 12 张表（含索引与列注释）。
---       新环境部署只需要这一份脚本，无需再逐个执行 scripts/migrate-*.mjs。
+-- 用途：在空库上一次性建立当前版本所需的全部 15 张表（含索引与列注释）。
+--       新环境部署只需要这一份脚本，可直接用于新环境初始化。
 --
 -- 生成方式：由本机 MySQL 8.4 的正式开发库 mysqldump --no-data 导出，
 --           经后处理改写为幂等写法（CREATE TABLE IF NOT EXISTS、
 --           移除 DROP TABLE 与 AUTO_INCREMENT 计数残留）。
---           与 scripts/ 下 10 个迁移脚本的最终态已逐表核对一致。
+--           后端启动时检查缺失表与所需列。
 --
 -- 执行方式：
 --   1) 先建库：CREATE DATABASE mental_health_assistant
@@ -33,6 +33,31 @@ CREATE TABLE IF NOT EXISTS `admin_contact_view_log` (
   KEY `idx_view_admin_time` (`admin_id`,`viewed_at`),
   KEY `idx_view_target_time` (`target_user_id`,`viewed_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='联系方式查看流水：谁在什么时候看了谁的联系方式';
+CREATE TABLE IF NOT EXISTS `admin_access_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `admin_id` bigint NOT NULL,
+  `target_user_id` bigint NOT NULL,
+  `resource_type` varchar(32) NOT NULL,
+  `resource_id` bigint DEFAULT NULL,
+  `action` varchar(64) NOT NULL,
+  `ip` varchar(64) DEFAULT NULL,
+  `user_agent` varchar(255) DEFAULT NULL,
+  `viewed_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_access_target_time` (`target_user_id`,`viewed_at`),
+  KEY `idx_access_admin_time` (`admin_id`,`viewed_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='管理员访问用户数据的审计记录';
+CREATE TABLE IF NOT EXISTS `user_privacy_consent` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` bigint NOT NULL,
+  `policy_version` varchar(32) NOT NULL,
+  `consented_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `withdrawn_at` datetime DEFAULT NULL,
+  `ip` varchar(64) DEFAULT NULL,
+  `user_agent` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_consent_user_time` (`user_id`,`consented_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户隐私政策同意记录';
 CREATE TABLE IF NOT EXISTS `consultation_message` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `session_id` bigint NOT NULL,
@@ -62,7 +87,7 @@ CREATE TABLE IF NOT EXISTS `crisis_alert` (
   `user_id` bigint NOT NULL COMMENT '出现危机的用户',
   `session_id` bigint NOT NULL,
   `message_id` bigint DEFAULT NULL COMMENT '触发预警的那条消息',
-  `level` varchar(16) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'high' COMMENT 'high=明确危机表达，medium=需要关注',
+  `level` varchar(16) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'crisis' COMMENT 'crisis=危机，alert=预警，concern=关注',
   `reason` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '判断依据（模型给出的理由）',
   `matched_keywords` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '命中的关键词，用于回溯为什么被筛出来',
   `excerpt` varchar(1000) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '触发时的对话片段快照 —— 快照而非引用，因此查看预警不需要会话权限',
@@ -73,6 +98,12 @@ CREATE TABLE IF NOT EXISTS `crisis_alert` (
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `message_hash` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '触发消息的内容指纹（sha256），用于在时间窗内去重；不建唯一约束，避免漏报',
   `risk_score` int DEFAULT NULL COMMENT '模型给出的 0-100 心理风险分；阈值 85=高危 / 60=需关注',
+  `handle_note` text COLLATE utf8mb4_unicode_ci COMMENT '管理员处理备注',
+  `referral` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '转介记录',
+  `escalated_from` varchar(16) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '首次超时升级前的等级',
+  `escalated_at` datetime DEFAULT NULL COMMENT '最近超时升级时间',
+  `due_at` datetime DEFAULT NULL COMMENT '处理时限',
+  `detection_mode` varchar(16) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'model' COMMENT 'model=模型判断，rule=规则兜底',
   PRIMARY KEY (`id`),
   KEY `idx_crisis_status_created` (`status`,`created_at`),
   KEY `idx_crisis_user_created` (`user_id`,`created_at`),
@@ -234,3 +265,23 @@ CREATE TABLE IF NOT EXISTS `user_memory` (
 
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+
+CREATE TABLE IF NOT EXISTS `chat_trace` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `request_id` varchar(32) NOT NULL,
+  `user_id` bigint NOT NULL,
+  `session_id` bigint DEFAULT NULL,
+  `message_id` bigint DEFAULT NULL,
+  `current_state` varchar(16) NOT NULL,
+  `first_token_ms` bigint DEFAULT NULL,
+  `total_ms` bigint DEFAULT NULL,
+  `risk_screen_status` varchar(32) NOT NULL DEFAULT 'skipped',
+  `rag_status` varchar(32) NOT NULL DEFAULT 'disabled',
+  `tool_status` varchar(64) NOT NULL DEFAULT 'none',
+  `detail` varchar(500) DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_chat_trace_request` (`request_id`),
+  KEY `idx_chat_trace_created` (`created_at`),
+  KEY `idx_chat_trace_user` (`user_id`,`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

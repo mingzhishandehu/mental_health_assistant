@@ -143,6 +143,14 @@ body {
   transform: translateY(0);
 }
 
+/* 按钮 loading 态：EP 的转圈图标插在插槽 span 外面，会让
+   `.el-button [class*=el-icon]+span` 的 6px 边距突然出现，按钮瞬间变宽。
+   平时图标在 span 里面、这条边距并不生效，所以两种状态结构不同宽。
+   直接去掉 loading 图标后面的这条边距，让按钮宽度在 loading 前后保持不变。 */
+.el-button > .el-icon.is-loading + span {
+  margin-left: 0;
+}
+
 /* 输入框聚焦：柔和焦点环 */
 .el-input__wrapper,
 .el-textarea__inner {

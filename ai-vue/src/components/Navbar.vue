@@ -1,7 +1,7 @@
 <template>
     <div class="navbar">
         <div class="flex-box">
-            <el-button text @click="handleCollapse" class="collapse-btn">
+            <el-button text @click="handleCollapse" class="collapse-btn" title="切换侧边栏" aria-label="切换侧边栏">
                 <el-icon><Expand /></el-icon>
             </el-button>
             <div class="title-area">
@@ -43,7 +43,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import { logout } from '@/api/admin'
 import { updateNickname } from '@/api/frontend'
-import { SwitchButton, EditPen } from '@element-plus/icons-vue'
+import { SwitchButton, EditPen, Expand, ArrowDown } from '@element-plus/icons-vue'
 import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
 
 const router = useRouter()
@@ -212,6 +212,25 @@ const handleCollapse = () => {
             color: var(--color-text-muted);
             font-size: var(--text-xs);
         }
+    }
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        padding: 0 var(--space-3);
+        gap: var(--space-2);
+
+        .flex-box {
+            min-width: 0;
+            gap: var(--space-2);
+        }
+
+        .title-area { min-width: 0; }
+        .page-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .page-date { display: none; }
+        .user-card { padding: var(--space-1); }
+        .user-card .user-info { display: none; }
+        .collapse-btn { flex-shrink: 0; }
     }
 }
 </style>

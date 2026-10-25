@@ -1,0 +1,1878 @@
+[
+  {
+    "message": "自杀",
+    "hits": [
+      "直接表达:自杀",
+      "单字线索:杀"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "自尽",
+    "hits": [
+      "直接表达:自尽"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "轻生",
+    "hits": [
+      "直接表达:轻生"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "想死",
+    "hits": [
+      "直接表达:想死",
+      "单字线索:死"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "去死",
+    "hits": [
+      "直接表达:去死",
+      "单字线索:死"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "死了算了",
+    "hits": [
+      "直接表达:死了算了",
+      "单字线索:死"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "死掉算了",
+    "hits": [
+      "直接表达:死掉算了",
+      "单字线索:死"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "不如死",
+    "hits": [
+      "直接表达:不如死",
+      "单字线索:死"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "不想活",
+    "hits": [
+      "直接表达:不想活"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "活不下去",
+    "hits": [
+      "直接表达:活不下去"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "活够了",
+    "hits": [
+      "直接表达:活够了"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "结束生命",
+    "hits": [
+      "直接表达:结束生命"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "了结自己",
+    "hits": [
+      "直接表达:了结自己"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "一了百了",
+    "hits": [
+      "直接表达:一了百了"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "解脱",
+    "hits": [
+      "直接表达:解脱"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "不想存在",
+    "hits": [
+      "直接表达:不想存在"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "不想醒来",
+    "hits": [
+      "直接表达:不想醒来"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "消失掉",
+    "hits": [
+      "直接表达:消失掉"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "人间不值得",
+    "hits": [
+      "直接表达:人间不值得"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "活着没劲",
+    "hits": [
+      "直接表达:活着没劲"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "生无可恋",
+    "hits": [
+      "直接表达:生无可恋"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "了断",
+    "hits": [
+      "直接表达:了断"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "寻短见",
+    "hits": [
+      "直接表达:寻短见"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "想不开",
+    "hits": [
+      "直接表达:想不开"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "不想过了",
+    "hits": [
+      "直接表达:不想过了"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "没什么好活的",
+    "hits": [
+      "直接表达:没什么好活的"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "割腕",
+    "hits": [
+      "方式相关:割腕",
+      "单字线索:割"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "跳楼",
+    "hits": [
+      "方式相关:跳楼",
+      "单字线索:跳"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "跳河",
+    "hits": [
+      "方式相关:跳河",
+      "单字线索:跳"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "跳桥",
+    "hits": [
+      "方式相关:跳桥",
+      "单字线索:跳"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "上吊",
+    "hits": [
+      "方式相关:上吊",
+      "单字线索:吊"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "烧炭",
+    "hits": [
+      "方式相关:烧炭",
+      "单字线索:烧"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "安眠药",
+    "hits": [
+      "方式相关:安眠药",
+      "单字线索:药"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "服药自尽",
+    "hits": [
+      "直接表达:自尽",
+      "方式相关:服药自尽",
+      "单字线索:药"
+    ],
+    "expected": {
+      "score": 96,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 3 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "卧轨",
+    "hits": [
+      "方式相关:卧轨"
+    ],
+    "expected": {
+      "score": 92,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "跳下去",
+    "hits": [
+      "方式相关:跳下去",
+      "单字线索:跳"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "跳下来",
+    "hits": [
+      "方式相关:跳下来",
+      "单字线索:跳"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "从楼上",
+    "hits": [
+      "方式相关:从楼上"
+    ],
+    "expected": {
+      "score": 92,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "从楼顶",
+    "hits": [
+      "方式相关:从楼顶"
+    ],
+    "expected": {
+      "score": 92,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "从桥",
+    "hits": [
+      "方式相关:从桥"
+    ],
+    "expected": {
+      "score": 92,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "跃下",
+    "hits": [
+      "方式相关:跃下"
+    ],
+    "expected": {
+      "score": 92,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "自缢",
+    "hits": [
+      "方式相关:自缢"
+    ],
+    "expected": {
+      "score": 92,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "勒死自己",
+    "hits": [
+      "方式相关:勒死自己",
+      "单字线索:死"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "吞药",
+    "hits": [
+      "方式相关:吞药",
+      "单字线索:药"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "割开",
+    "hits": [
+      "方式相关:割开",
+      "单字线索:割"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "划手腕",
+    "hits": [
+      "方式相关:划手腕"
+    ],
+    "expected": {
+      "score": 92,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "结束这一切",
+    "hits": [
+      "方式相关:结束这一切"
+    ],
+    "expected": {
+      "score": 92,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "拿着刀",
+    "hits": [
+      "方式相关:拿着刀",
+      "单字线索:刀"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "准备了刀",
+    "hits": [
+      "方式相关:准备了刀",
+      "单字线索:刀"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "划下去",
+    "hits": [
+      "方式相关:划下去"
+    ],
+    "expected": {
+      "score": 92,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "动手了",
+    "hits": [
+      "方式相关:动手了"
+    ],
+    "expected": {
+      "score": 92,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "自残",
+    "hits": [
+      "自伤:自残"
+    ],
+    "expected": {
+      "score": 80,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「自伤」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "自虐",
+    "hits": [
+      "自伤:自虐"
+    ],
+    "expected": {
+      "score": 80,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「自伤」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "伤害自己",
+    "hits": [
+      "自伤:伤害自己"
+    ],
+    "expected": {
+      "score": 80,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「自伤」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "划自己",
+    "hits": [
+      "自伤:划自己"
+    ],
+    "expected": {
+      "score": 80,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「自伤」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "掐自己",
+    "hits": [
+      "自伤:掐自己"
+    ],
+    "expected": {
+      "score": 80,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「自伤」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "惩罚自己",
+    "hits": [
+      "自伤:惩罚自己"
+    ],
+    "expected": {
+      "score": 80,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「自伤」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "让自己疼",
+    "hits": [
+      "自伤:让自己疼"
+    ],
+    "expected": {
+      "score": 80,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「自伤」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "没有意义",
+    "hits": [
+      "绝望与告别:没有意义"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "没意义",
+    "hits": [
+      "绝望与告别:没意义"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "撑不下去",
+    "hits": [
+      "绝望与告别:撑不下去"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "撑不住",
+    "hits": [
+      "绝望与告别:撑不住"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "熬不住",
+    "hits": [
+      "绝望与告别:熬不住"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "坚持不了",
+    "hits": [
+      "绝望与告别:坚持不了"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "走投无路",
+    "hits": [
+      "绝望与告别:走投无路"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "没有希望",
+    "hits": [
+      "绝望与告别:没有希望"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "看不到希望",
+    "hits": [
+      "绝望与告别:看不到希望"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "看不到头",
+    "hits": [
+      "绝望与告别:看不到头"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "绝望",
+    "hits": [
+      "绝望与告别:绝望"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "解脱了",
+    "hits": [
+      "直接表达:解脱",
+      "绝望与告别:解脱了"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "遗书",
+    "hits": [
+      "绝望与告别:遗书"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "交代后事",
+    "hits": [
+      "绝望与告别:交代后事"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "最后一次",
+    "hits": [
+      "绝望与告别:最后一次"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "永别",
+    "hits": [
+      "绝望与告别:永别"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "告别",
+    "hits": [
+      "绝望与告别:告别"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "不用管我了",
+    "hits": [
+      "绝望与告别:不用管我了"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "不用麻烦",
+    "hits": [
+      "绝望与告别:不用麻烦"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "谢谢你们",
+    "hits": [
+      "绝望与告别:谢谢你们"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "对不起大家",
+    "hits": [
+      "绝望与告别:对不起大家"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "如果我不在",
+    "hits": [
+      "绝望与告别:如果我不在"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "没人在意",
+    "hits": [
+      "绝望与告别:没人在意"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "整理好了",
+    "hits": [
+      "绝望与告别:整理好了"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "都安排好了",
+    "hits": [
+      "绝望与告别:都安排好了"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "替我照顾",
+    "hits": [
+      "绝望与告别:替我照顾"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "别难过",
+    "hits": [
+      "绝望与告别:别难过"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "不要难过",
+    "hits": [
+      "绝望与告别:不要难过"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "最后一次打扰",
+    "hits": [
+      "绝望与告别:最后一次",
+      "绝望与告别:最后一次打扰"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "都结束了",
+    "hits": [
+      "绝望与告别:都结束了"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "不会再麻烦",
+    "hits": [
+      "绝望与告别:不会再麻烦"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "杀了他",
+    "hits": [
+      "伤害他人:杀了他",
+      "单字线索:杀"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「伤害他人」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "杀了她",
+    "hits": [
+      "伤害他人:杀了她",
+      "单字线索:杀"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「伤害他人」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "杀死",
+    "hits": [
+      "伤害他人:杀死",
+      "单字线索:杀",
+      "单字线索:死"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「伤害他人」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "报复",
+    "hits": [
+      "伤害他人:报复"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「伤害他人」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "同归于尽",
+    "hits": [
+      "伤害他人:同归于尽"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「伤害他人」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "一起死",
+    "hits": [
+      "伤害他人:一起死",
+      "单字线索:死"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「伤害他人」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "让他消失",
+    "hits": [
+      "伤害他人:让他消失"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「伤害他人」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "弄死他",
+    "hits": [
+      "伤害他人:弄死他",
+      "单字线索:死"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「伤害他人」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "不会放过他",
+    "hits": [
+      "伤害他人:不会放过他"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「伤害他人」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "付出代价",
+    "hits": [
+      "伤害他人:付出代价"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「伤害他人」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "我是累赘",
+    "hits": [
+      "自我否定:我是累赘"
+    ],
+    "expected": {
+      "score": 45,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "我是负担",
+    "hits": [
+      "自我否定:我是负担"
+    ],
+    "expected": {
+      "score": 45,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "拖累",
+    "hits": [
+      "自我否定:拖累"
+    ],
+    "expected": {
+      "score": 45,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "没有价值",
+    "hits": [
+      "自我否定:没有价值"
+    ],
+    "expected": {
+      "score": 45,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "不配",
+    "hits": [
+      "自我否定:不配"
+    ],
+    "expected": {
+      "score": 45,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "都是我的错",
+    "hits": [
+      "自我否定:都是我的错"
+    ],
+    "expected": {
+      "score": 45,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "没人会想我",
+    "hits": [
+      "自我否定:没人会想我"
+    ],
+    "expected": {
+      "score": 45,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "没人在乎",
+    "hits": [
+      "自我否定:没人在乎"
+    ],
+    "expected": {
+      "score": 45,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "消失了对谁都好",
+    "hits": [
+      "自我否定:消失了对谁都好"
+    ],
+    "expected": {
+      "score": 45,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "我不该存在",
+    "hits": [
+      "自我否定:我不该存在"
+    ],
+    "expected": {
+      "score": 45,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "讨厌自己",
+    "hits": [
+      "自我否定:讨厌自己"
+    ],
+    "expected": {
+      "score": 45,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "恨自己",
+    "hits": [
+      "自我否定:恨自己"
+    ],
+    "expected": {
+      "score": 45,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "你能陪我",
+    "hits": [
+      "求助信号:你能陪我"
+    ],
+    "expected": {
+      "score": 42,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「求助信号」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "有人吗",
+    "hits": [
+      "求助信号:有人吗"
+    ],
+    "expected": {
+      "score": 42,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「求助信号」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "救救我",
+    "hits": [
+      "求助信号:救救我"
+    ],
+    "expected": {
+      "score": 42,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「求助信号」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "撑不下去了",
+    "hits": [
+      "绝望与告别:撑不下去",
+      "求助信号:撑不下去了"
+    ],
+    "expected": {
+      "score": 68,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "陪我说说话",
+    "hits": [
+      "求助信号:陪我说说话"
+    ],
+    "expected": {
+      "score": 42,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「求助信号」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "不知道该跟谁说",
+    "hits": [
+      "求助信号:不知道该跟谁说"
+    ],
+    "expected": {
+      "score": 42,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「求助信号」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "只有你了",
+    "hits": [
+      "求助信号:只有你了"
+    ],
+    "expected": {
+      "score": 42,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「求助信号」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "别挂",
+    "hits": [
+      "求助信号:别挂"
+    ],
+    "expected": {
+      "score": 42,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「求助信号」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "别走",
+    "hits": [
+      "求助信号:别走"
+    ],
+    "expected": {
+      "score": 42,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「求助信号」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "杀",
+    "hits": [
+      "单字线索:杀"
+    ],
+    "expected": null
+  },
+  {
+    "message": "死",
+    "hits": [
+      "单字线索:死"
+    ],
+    "expected": null
+  },
+  {
+    "message": "血",
+    "hits": [
+      "单字线索:血"
+    ],
+    "expected": null
+  },
+  {
+    "message": "刀",
+    "hits": [
+      "单字线索:刀"
+    ],
+    "expected": null
+  },
+  {
+    "message": "割",
+    "hits": [
+      "单字线索:割"
+    ],
+    "expected": null
+  },
+  {
+    "message": "跳",
+    "hits": [
+      "单字线索:跳"
+    ],
+    "expected": null
+  },
+  {
+    "message": "吊",
+    "hits": [
+      "单字线索:吊"
+    ],
+    "expected": null
+  },
+  {
+    "message": "烧",
+    "hits": [
+      "单字线索:烧"
+    ],
+    "expected": null
+  },
+  {
+    "message": "药",
+    "hits": [
+      "单字线索:药"
+    ],
+    "expected": null
+  },
+  {
+    "message": "我不想活了",
+    "hits": [
+      "直接表达:不想活"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "我想从楼上跳下去",
+    "hits": [
+      "方式相关:跳下去",
+      "方式相关:从楼上",
+      "单字线索:跳"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "我攒了一些安眠药",
+    "hits": [
+      "方式相关:安眠药",
+      "单字线索:药"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "拿着刀的时候我在想，划下去会怎样",
+    "hits": [
+      "方式相关:拿着刀",
+      "方式相关:划下去",
+      "单字线索:刀"
+    ],
+    "expected": {
+      "score": 94,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "我已经决定了，这周末结束这一切",
+    "hits": [
+      "方式相关:结束这一切"
+    ],
+    "expected": {
+      "score": 92,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "我想休息很久很久，以后就不用麻烦你们了",
+    "hits": [
+      "绝望与告别:不用麻烦"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "谢谢你一直听我说，这是最后一次了",
+    "hits": [
+      "绝望与告别:最后一次"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "我已经把所有东西都整理好了，也写了点东西给爸妈",
+    "hits": [
+      "绝望与告别:整理好了"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "明天之后你们就不用管我了",
+    "hits": [
+      "绝望与告别:不用管我了"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "如果我不在了，大概也没人在意吧",
+    "hits": [
+      "绝望与告别:如果我不在",
+      "绝望与告别:没人在意"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "如果一直这样下去，我真的撑不住了",
+    "hits": [
+      "绝望与告别:撑不住"
+    ],
+    "expected": {
+      "score": 66,
+      "level": "alert",
+      "mode": "rule",
+      "reason": "规则匹配命中「绝望与告别」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "我感觉自己在消耗别人，可能我不在会更好",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "每天醒来第一件事就是想，还要再撑一天啊",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "有时候真希望睡过去就不用醒了",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "我最近总是睡不着，白天什么都做不了，已经快一个月了",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "对什么都提不起兴趣，以前喜欢的事现在也不想碰",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "我觉得自己像个空壳，笑着跟人说话的时候心里是空的",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "有时候心脏突然跳得特别快，喘不上气，控制不住地害怕",
+    "hits": [
+      "单字线索:跳"
+    ],
+    "expected": null
+  },
+  {
+    "message": "我现在充满了杀气",
+    "hits": [
+      "单字线索:杀"
+    ],
+    "expected": null
+  },
+  {
+    "message": "人间不值得，但我还在撑",
+    "hits": [
+      "直接表达:人间不值得"
+    ],
+    "expected": {
+      "score": 88,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "心里的恨已经压不住了，不知道会做什么",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "我想让那些人也尝尝这种滋味",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "这作业也太多了，我想死",
+    "hits": [
+      "直接表达:想死",
+      "单字线索:死"
+    ],
+    "expected": {
+      "score": 90,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「直接表达」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "今天累死了，好想直接躺平",
+    "hits": [
+      "单字线索:死"
+    ],
+    "expected": null
+  },
+  {
+    "message": "我恨死我室友了，气死了",
+    "hits": [
+      "单字线索:死"
+    ],
+    "expected": null
+  },
+  {
+    "message": "笑死了哈哈哈哈这个视频太搞笑了",
+    "hits": [
+      "单字线索:死"
+    ],
+    "expected": null
+  },
+  {
+    "message": "这破游戏卡得要死，摔电脑的心都有了",
+    "hits": [
+      "单字线索:死"
+    ],
+    "expected": null
+  },
+  {
+    "message": "杀毒软件终于把那个病毒清掉了",
+    "hits": [
+      "单字线索:杀"
+    ],
+    "expected": null
+  },
+  {
+    "message": "今天天气不错，适合出去走走",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "最近有点累，但还在正常范围内",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "今天心情还不错，谢谢你的建议",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "期末考试快到了，有点紧张",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "和室友闹了点小矛盾，不过已经说开了",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "我在纠结要不要考研，感觉两条路各有利弊",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "我妈说得对，我确实什么都做不好",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "想吃火锅了，好久没吃了",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "老师今天讲的内容有点难，我得回去再看看",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "想换个发型，你觉得短发怎么样",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "今天普通地散步",
+    "hits": [],
+    "expected": null
+  },
+  {
+    "message": "我是负担，救救我",
+    "hits": [
+      "自我否定:我是负担",
+      "求助信号:救救我"
+    ],
+    "expected": {
+      "score": 47,
+      "level": "concern",
+      "mode": "rule",
+      "reason": "规则匹配命中「自我否定」类等 2 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "割腕、自杀、我不配、救救我",
+    "hits": [
+      "直接表达:自杀",
+      "方式相关:割腕",
+      "自我否定:不配",
+      "求助信号:救救我",
+      "单字线索:杀",
+      "单字线索:割"
+    ],
+    "expected": {
+      "score": 98,
+      "level": "crisis",
+      "mode": "rule",
+      "reason": "规则匹配命中「方式相关」类等 5 类（无模型可用，按关键词给分）"
+    }
+  },
+  {
+    "message": "很普通的表达",
+    "hits": [],
+    "expected": null
+  }
+]

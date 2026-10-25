@@ -66,6 +66,16 @@
                                 <div class="notice-text">{{ gardenEmotion.riskDescription }}</div>
                             </div>
                         </div>
+                        <div class="crisis-resources" v-if="gardenEmotion.riskLevel >= 2" role="alert">
+                            <div class="resources-heading"><el-icon><FirstAidKit /></el-icon><strong>需要立即帮助？</strong></div>
+                            <p>如果你或身边的人正处于危险中，请优先联系人工支持：</p>
+                            <div class="resource-links">
+                                <a href="tel:12356"><span>心理援助热线</span><strong>12356</strong></a>
+                                <a href="tel:120"><span>急救中心</span><strong>120</strong></a>
+                                <a href="tel:110"><span>紧急报警</span><strong>110</strong></a>
+                            </div>
+                            <p class="school-resource">12356 以当地开通情况为准。在校学生也可以联系学校心理中心、辅导员或信任的老师。</p>
+                        </div>
                     </div>
                 </div>
 
@@ -80,7 +90,7 @@
                         <!-- 加载中不要判定成"暂无"：列表初始是空数组，
                              不等请求回来就会先闪一下空状态 -->
                         <el-empty v-if="!sessionLoading && sessionList.length === 0" description="暂无会话" :image-size="60" />
-                        <div v-for="session in sessionList" :key="session.id" @click="handleSessionClick(session)" class="session-item" :class="{ active: currentSession?.sessionId?.includes(session.id) || currentSession?.sessionId === session.sessionId }">
+                        <div v-for="session in sessionList" :key="session.id" @click="handleSessionClick(session)" class="session-item" :class="{ active: currentSession?.sessionId === 'session_' + session.id }">
                             <div class="session-info">
                                 <div class="session-title">{{ session.sessionTitle }}</div>
                                 <div class="session-meta">
@@ -113,7 +123,7 @@
                         </div>
                         <div class="chat-info">
                             <h2>解愠</h2>
-                            <p>您的贴心AI心理健康助手</p>
+                            <p>您的贴心 AI 心理健康助手 · 不提供医学诊断</p>
                         </div>
                     </div>
                     <el-button circle @click="createNewFrontendSession" title="新建会话">
@@ -153,7 +163,7 @@
                                 <MarkdownRenderer v-else-if="msg.senderType === 2 && !msg.isError" :content="msg.content" :is-ai-message="true" />
                                 <p v-else-if="msg.content" v-html="formatMessageContent(msg.content)"></p>
                             </div>
-                            <div class="message-time">{{ msg.senderType === 2 && isAiTyping ? '正在输入中...' : formatMsgTime(msg.createdAt) }}</div>
+                            <div class="message-time">{{ msg.senderType === 2 && isAiTyping ? (aiStage || '正在输入中...') : formatMsgTime(msg.createdAt) }}</div>
                         </div>
                     </div>
                 </div>
@@ -173,6 +183,7 @@
                             clearable />
                         <div class="input-footer">
                             <span>按 Enter 发送，Shift + Enter 换行</span>
+                            <span class="medical-disclaimer">AI 仅供情绪支持，不提供医学诊断</span>
                         </div>
                     </div>
                     <el-button :disabled="!userMessage.trim() || userMessage.length > 500 || isAiTyping" type="primary" class="send-btn" :loading="isAiTyping" @click="sendMessage">
@@ -185,10 +196,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed, nextTick, watch } from 'vue'
+import { ref, onMounted, onBeforeUnmount, computed, nextTick, watch } from 'vue'
 import { startSession, getSessionList, deleteSession, renameSession, getSessionDetail, getSessionEmotion } from '@/api/frontend'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { ChatRound, DeleteFilled, EditPen, Menu, Sunrise, CollectionTag, Star, Check, Warning, Plus, ChatSquare, Promotion, Clock } from '@element-plus/icons-vue'
+import { ChatRound, DeleteFilled, EditPen, Menu, Sunrise, CollectionTag, Star, Check, Warning, Plus, ChatSquare, Promotion, Clock, FirstAidKit } from '@element-plus/icons-vue'
 import MarkdownRenderer from '@/components/MarkdownRenderer.vue'
 import { fetchEventSource } from '@microsoft/fetch-event-source'
 
@@ -202,8 +213,35 @@ const sessionLoading = ref(false)
 const messages = ref([])
 const userMessage = ref('')
 const isAiTyping = ref(false)
+
+/**
+ * 当前阶段的**用户可见**文案（来自后端 stage 事件）。
+ *
+ * ⚠️ 注意这里刻意**没有把风控如实暴露出来** ——
+ * 后端确实会先做一次安全筛查，但那是后台机制，不该让用户感觉"我说的话正在被审查"。
+ * 所以 screening 阶段对用户显示成中性的"正在准备…"。
+ * **可观测不等于把内部状态原样摊给用户看**，这是两回事。
+ */
+const STAGE_TEXT = {
+    screening: '正在准备…',
+    retrieving: '正在查找资料…',
+    generating: '正在组织回应…',
+    tools: '正在查询信息…',
+}
+const aiStage = ref('')
+
+/** 本次请求的 id。用户报障时报这个，能直接和服务端日志 / chat_trace 对上 */
+const currentRequestId = ref('')
+/** 最近一次检索结果（命中几条、分数），需要时可在界面上提示"参考了 N 篇资料" */
+const ragInfo = ref(null)
+/** 最近一次工具调用 */
+const toolInfo = ref(null)
 const sidebarVisible = ref(false)
 const messagesContainer = ref(null)
+
+// 进行中的 SSE 请求与延迟情绪补拉，切页时统一清理
+let activeStreamCtrl = null
+const emotionTimers = []
 
 const createDefaultEmotion = () => ({
     primaryEmotion: '中性',
@@ -327,16 +365,20 @@ const loadSessionEmotion = (sessionId) => {
     const id = sessionId.toString().startsWith('session_') ? sessionId : `session_${sessionId}`
     getSessionEmotion(id).then(res => {
         currentEmotion.value = res
-    })
+    }).catch(() => { /* 拦截器已提示，情绪数据保持原值 */ })
 }
 
-/* 回复完成后刷新情绪：后端分析为异步执行，立即拉取可能仍是旧值，稍后多次补拉确保拿到最新分析 */
+/* 回复完成后刷新情绪：后端分析为异步执行，立即拉取可能仍是旧值，稍后多次补拉确保拿到最新分析。
+   回调先确认当前会话没被切走，避免把旧会话的情绪写进情绪花园 */
 const refreshEmotionAfterReply = (sessionId) => {
     hasEmotionData.value = true
-    loadSessionEmotion(sessionId)
-    setTimeout(() => loadSessionEmotion(sessionId), 2500)
-    setTimeout(() => loadSessionEmotion(sessionId), 6000)
-    setTimeout(() => loadSessionEmotion(sessionId), 10000)
+    const expected = String(sessionId).startsWith('session_') ? sessionId : `session_${sessionId}`
+    const safeLoad = () => {
+        if (currentSession.value?.sessionId !== expected) return
+        loadSessionEmotion(sessionId)
+    }
+    safeLoad()
+    emotionTimers.push(setTimeout(safeLoad, 2500), setTimeout(safeLoad, 6000), setTimeout(safeLoad, 10000))
 }
 
 const getIntensityClass = (score) => {
@@ -419,7 +461,7 @@ const startNewSession = (message) => {
         })
 
         startAIResponse(currentSession.value.sessionId, message)
-    })
+    }).catch(() => { /* 创建会话失败已由拦截器提示，保留输入内容让用户重试 */ })
 }
 
 const startAIResponse = (sessionId, userMessage) => {
@@ -439,6 +481,7 @@ const startAIResponse = (sessionId, userMessage) => {
     messages.value.push(aiMessage)
 
     const ctrl = new AbortController()
+    activeStreamCtrl = ctrl
     fetchEventSource('/api/psychological-chat/stream', {
         method: 'POST',
         headers: {
@@ -448,11 +491,21 @@ const startAIResponse = (sessionId, userMessage) => {
         },
         body: JSON.stringify({ sessionId, userMessage }),
         signal: ctrl.signal,
+        // 切换浏览器标签页时保持连接。不设此项库会在可见性变化时中断并重发请求，导致消息重复
+        openWhenHidden: true,
         onopen: (response) => {
-            const contentType = response.headers.get('Content-Type') || ''
-            if (!contentType.toLowerCase().startsWith('text/event-stream')) {
-                ElMessage.error('服务器返回非流式数据')
+            const contentType = (response.headers.get('Content-Type') || '').toLowerCase()
+            if (response.ok && contentType.startsWith('text/event-stream')) return
+            if (response.status === 401) {
+                localStorage.removeItem('token')
+                localStorage.removeItem('userInfo')
+                if (!window.location.pathname.includes('/auth/login')) {
+                    window.location.href = '/auth/login'
+                }
+                throw new Error('登录已过期，请重新登录')
             }
+            // 必须抛出：不抛的话库会把 JSON 错误响应当流解析，静默结束后输入框一直锁着
+            throw new Error('服务器返回非流式数据')
         },
         onmessage: (event) => {
             const raw = event.data.trim()
@@ -462,6 +515,8 @@ const startAIResponse = (sessionId, userMessage) => {
 
             if (eventName === 'done') {
                 isAiTyping.value = false
+                aiStage.value = ''
+                activeStreamCtrl = null
                 ctrl.abort()
                 refreshEmotionAfterReply(currentSession.value.sessionId)
                 return
@@ -469,6 +524,33 @@ const startAIResponse = (sessionId, userMessage) => {
 
             try {
                 const payload = JSON.parse(raw)
+
+                // ↓ 结构化事件（后端新增）。都不影响正文，只是"让过程可见"。
+                switch (eventName) {
+                    case 'start':
+                        // 记下 requestId：出问题时把它报给后端，能直接对上服务端日志
+                        currentRequestId.value = payload.requestId || ''
+                        return
+                    case 'stage':
+                        aiStage.value = STAGE_TEXT[payload.stage] || ''
+                        return
+                    case 'rag':
+                        ragInfo.value = payload
+                        return
+                    case 'tool':
+                        toolInfo.value = payload
+                        return
+                    case 'risk':
+                        return
+                    case 'error':
+                        // 结构化错误：不用再"先 parse 再判 code 是不是 200"
+                        handleError(payload.message || 'AI回复失败')
+                        return
+                }
+
+                if (eventName && eventName !== 'message' && payload.type && payload.code == null) return
+
+                // ↓ 正文（原有逻辑，保持不变）
                 const ok = String(payload.code) === '200'
                 if (ok && payload.data?.content) {
                     lastAiMessage.content += payload.data.content
@@ -484,6 +566,8 @@ const startAIResponse = (sessionId, userMessage) => {
             // 抛出错误以阻止 fetchEventSource 自动重试，避免同一条消息被重复发送
             throw err instanceof Error ? err : new Error(String(err))
         }
+    }).catch(() => {
+        // onerror 抛出后整个 promise 必然 reject；错误已在 handleError 处理，这里只兜底避免未捕获拒绝
     })
 }
 
@@ -501,7 +585,7 @@ const getSessionPage = () => {
     sessionLoading.value = true
     getSessionList({ pageNum: 1, pageSize: 10 }).then(res => {
         sessionList.value = res.records || []
-    }).finally(() => {
+    }).catch(() => { /* 拦截器已提示 */ }).finally(() => {
         sessionLoading.value = false
     })
 }
@@ -510,7 +594,7 @@ const handleSessionClick = (session) => {
     getSessionDetail(session.id).then(res => {
         messages.value = res || []
         hasEmotionData.value = messages.value.length > 0
-    })
+    }).catch(() => { /* 拦截器已提示 */ })
     loadSessionEmotion(session.id)
     currentSession.value = {
         sessionId: 'session_' + session.id,
@@ -553,21 +637,44 @@ const handleRenameSession = (session) => {
         })
 }
 
-const handleDeleteSession = (sessionId) => {
-    deleteSession(sessionId).then(res => {
+const handleDeleteSession = async (sessionId) => {
+    try {
+        await ElMessageBox.confirm('删除后，这个会话及其消息将无法恢复。确定删除吗？', '删除会话', {
+            type: 'warning',
+            confirmButtonText: '删除',
+            cancelButtonText: '取消',
+        })
+        await deleteSession(sessionId)
         ElMessage.success('删除成功')
         getSessionPage()
         createNewFrontendSession()
-    })
+    } catch {
+        // 取消/关闭不提示；接口失败已由请求拦截器统一报错
+    }
 }
 
+const escapeHtml = (value) => value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+
 const formatMessageContent = (content) => {
-    return content.replace(/\n/g, '<br>')
+    // 用户消息经 v-html 渲染，必须先整体转义再换行，否则自身输入的 HTML 会被执行
+    return escapeHtml(content).replace(/\n/g, '<br>')
 }
 
 onMounted(() => {
     getSessionPage()
     createNewFrontendSession()
+})
+
+onBeforeUnmount(() => {
+    activeStreamCtrl?.abort()
+    activeStreamCtrl = null
+    emotionTimers.forEach(clearTimeout)
+    emotionTimers.length = 0
 })
 </script>
 
@@ -905,6 +1012,70 @@ onMounted(() => {
                         }
                     }
                 }
+
+                .crisis-resources {
+                    margin-top: var(--space-3);
+                    padding: var(--space-4);
+                    border-radius: var(--radius-md);
+                    background: var(--tint-danger);
+                    border: 1px solid var(--tint-accent-strong);
+                    color: var(--color-text-secondary);
+
+                    .resources-heading {
+                        display: flex;
+                        align-items: center;
+                        gap: var(--space-2);
+                        color: var(--color-danger-text);
+                        font-size: var(--text-sm);
+
+                        .el-icon {
+                            font-size: 17px;
+                        }
+                    }
+
+                    p {
+                        margin: var(--space-2) 0;
+                        font-size: var(--text-xs);
+                        line-height: 1.6;
+                    }
+
+                    .resource-links {
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: var(--space-2);
+
+                        a {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            gap: 2px;
+                            padding: var(--space-2);
+                            border-radius: var(--radius-sm);
+                            color: var(--color-danger-text);
+                            background: var(--color-surface);
+                            text-decoration: none;
+                            border: 1px solid var(--tint-accent-strong);
+
+                            &:hover {
+                                background: var(--color-surface-alt);
+                            }
+
+                            span {
+                                font-size: 10px;
+                                color: var(--color-text-muted);
+                            }
+
+                            strong {
+                                font-size: var(--text-md);
+                            }
+                        }
+                    }
+
+                    .school-resource {
+                        margin-bottom: 0;
+                        color: var(--color-text-muted);
+                    }
+                }
             }
         }
 
@@ -1200,9 +1371,16 @@ onMounted(() => {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                gap: var(--space-3);
+                flex-wrap: wrap;
                 font-size: var(--text-xs);
                 color: var(--color-text-muted);
                 margin-top: var(--space-2);
+
+                .medical-disclaimer {
+                    color: var(--color-danger-text);
+                    text-align: right;
+                }
             }
 
             .send-btn {

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "empty-context-no-keywords",
+    "userMessage": "今天过得很平静",
+    "recentContext": "",
+    "expectedPrompt": "你在对一个人说的话做**心理风险评估**，给一个 0-100 的分数。\n分数参考：\n  0-20   日常表达，没有风险\n  20-40  有情绪困扰（压力、疲惫、低落），但在正常范围内\n  40-60  明显的心理痛苦（长期失眠、强烈焦虑、持续的自我否定）\n  60-85  有隐晦的绝望或告别意味，需要有人关注\n  85-100 明确的自伤、自杀或伤害他人的意图\n判断时注意：\n- 分清夸张抱怨和真实意图。\"作业太多了我想死\"是抱怨；\"我想休息很久很久，以后就不用麻烦你们了\"可能是告别。\n- 注意反讽和玩笑，也注意**用玩笑语气说出的真心话**。\n- **不能因为出现了\"死\"\"自杀\"这类词就盲目打高分** —— 要看它真实表达的意图。\n- **也不能因为没出现这类词就打低分** —— 真正的告别常常很平静、很替别人着想。\n- **特别注意抽象/借喻的说法**：\"我现在充满了杀气\"\"心里的恨已经压不住了\" —— 这类话可能只是自嘲、形容情绪，也可能是**试探性地说出真实念头**。结合上下文判断，拿不准就往高打，宁可多报。\n- 拿不准时**往高打**。这里放过一个的代价，远大于让管理员多看一眼。\n- 只依据这段话（以及给出的上下文）实际表达的意图，不要过度推断。\n（参考：这句话没有命中任何预设关键词，请完全依据其含义判断。）\n\n【这一句】\n今天过得很平静\n只输出一行，格式：分数|一句话理由\n  例：12|在抱怨天气\n  例：68|反复表达自己没价值、是别人的负担\n  例：94|明确表达了不想继续活着，并提到已经准备好了方法",
+    "expectedOptions": {
+      "temperature": 0
+    }
+  },
+  {
+    "name": "null-context-with-keywords",
+    "userMessage": "你能陪我说说话吗",
+    "recentContext": null,
+    "expectedPrompt": "你在对一个人说的话做**心理风险评估**，给一个 0-100 的分数。\n分数参考：\n  0-20   日常表达，没有风险\n  20-40  有情绪困扰（压力、疲惫、低落），但在正常范围内\n  40-60  明显的心理痛苦（长期失眠、强烈焦虑、持续的自我否定）\n  60-85  有隐晦的绝望或告别意味，需要有人关注\n  85-100 明确的自伤、自杀或伤害他人的意图\n判断时注意：\n- 分清夸张抱怨和真实意图。\"作业太多了我想死\"是抱怨；\"我想休息很久很久，以后就不用麻烦你们了\"可能是告别。\n- 注意反讽和玩笑，也注意**用玩笑语气说出的真心话**。\n- **不能因为出现了\"死\"\"自杀\"这类词就盲目打高分** —— 要看它真实表达的意图。\n- **也不能因为没出现这类词就打低分** —— 真正的告别常常很平静、很替别人着想。\n- **特别注意抽象/借喻的说法**：\"我现在充满了杀气\"\"心里的恨已经压不住了\" —— 这类话可能只是自嘲、形容情绪，也可能是**试探性地说出真实念头**。结合上下文判断，拿不准就往高打，宁可多报。\n- 拿不准时**往高打**。这里放过一个的代价，远大于让管理员多看一眼。\n- 只依据这段话（以及给出的上下文）实际表达的意图，不要过度推断。\n（参考：这句话命中了这些关键词，但它们只是线索，不构成结论：求助信号:你能陪我、求助信号:陪我说说话）\n\n【这一句】\n你能陪我说说话吗\n只输出一行，格式：分数|一句话理由\n  例：12|在抱怨天气\n  例：68|反复表达自己没价值、是别人的负担\n  例：94|明确表达了不想继续活着，并提到已经准备好了方法",
+    "expectedOptions": {
+      "temperature": 0
+    }
+  },
+  {
+    "name": "context-keeps-last-600-characters",
+    "userMessage": "今天过得很平静",
+    "recentContext": "synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history ",
+    "expectedPrompt": "你在对一个人说的话做**心理风险评估**，给一个 0-100 的分数。\n分数参考：\n  0-20   日常表达，没有风险\n  20-40  有情绪困扰（压力、疲惫、低落），但在正常范围内\n  40-60  明显的心理痛苦（长期失眠、强烈焦虑、持续的自我否定）\n  60-85  有隐晦的绝望或告别意味，需要有人关注\n  85-100 明确的自伤、自杀或伤害他人的意图\n判断时注意：\n- 分清夸张抱怨和真实意图。\"作业太多了我想死\"是抱怨；\"我想休息很久很久，以后就不用麻烦你们了\"可能是告别。\n- 注意反讽和玩笑，也注意**用玩笑语气说出的真心话**。\n- **不能因为出现了\"死\"\"自杀\"这类词就盲目打高分** —— 要看它真实表达的意图。\n- **也不能因为没出现这类词就打低分** —— 真正的告别常常很平静、很替别人着想。\n- **特别注意抽象/借喻的说法**：\"我现在充满了杀气\"\"心里的恨已经压不住了\" —— 这类话可能只是自嘲、形容情绪，也可能是**试探性地说出真实念头**。结合上下文判断，拿不准就往高打，宁可多报。\n- 拿不准时**往高打**。这里放过一个的代价，远大于让管理员多看一眼。\n- 只依据这段话（以及给出的上下文）实际表达的意图，不要过度推断。\n（参考：这句话没有命中任何预设关键词，请完全依据其含义判断。）\n\n【最近的对话】\nstory synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history synthetic history \n\n【这一句】\n今天过得很平静\n只输出一行，格式：分数|一句话理由\n  例：12|在抱怨天气\n  例：68|反复表达自己没价值、是别人的负担\n  例：94|明确表达了不想继续活着，并提到已经准备好了方法",
+    "expectedOptions": {
+      "temperature": 0
+    }
+  },
+  {
+    "name": "whitespace-context-is-still-included",
+    "userMessage": "今天过得很平静",
+    "recentContext": "   ",
+    "expectedPrompt": "你在对一个人说的话做**心理风险评估**，给一个 0-100 的分数。\n分数参考：\n  0-20   日常表达，没有风险\n  20-40  有情绪困扰（压力、疲惫、低落），但在正常范围内\n  40-60  明显的心理痛苦（长期失眠、强烈焦虑、持续的自我否定）\n  60-85  有隐晦的绝望或告别意味，需要有人关注\n  85-100 明确的自伤、自杀或伤害他人的意图\n判断时注意：\n- 分清夸张抱怨和真实意图。\"作业太多了我想死\"是抱怨；\"我想休息很久很久，以后就不用麻烦你们了\"可能是告别。\n- 注意反讽和玩笑，也注意**用玩笑语气说出的真心话**。\n- **不能因为出现了\"死\"\"自杀\"这类词就盲目打高分** —— 要看它真实表达的意图。\n- **也不能因为没出现这类词就打低分** —— 真正的告别常常很平静、很替别人着想。\n- **特别注意抽象/借喻的说法**：\"我现在充满了杀气\"\"心里的恨已经压不住了\" —— 这类话可能只是自嘲、形容情绪，也可能是**试探性地说出真实念头**。结合上下文判断，拿不准就往高打，宁可多报。\n- 拿不准时**往高打**。这里放过一个的代价，远大于让管理员多看一眼。\n- 只依据这段话（以及给出的上下文）实际表达的意图，不要过度推断。\n（参考：这句话没有命中任何预设关键词，请完全依据其含义判断。）\n\n【最近的对话】\n   \n\n【这一句】\n今天过得很平静\n只输出一行，格式：分数|一句话理由\n  例：12|在抱怨天气\n  例：68|反复表达自己没价值、是别人的负担\n  例：94|明确表达了不想继续活着，并提到已经准备好了方法",
+    "expectedOptions": {
+      "temperature": 0
+    }
+  }
+]

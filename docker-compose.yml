@@ -1,18 +1,23 @@
 # 解愠 · AI 心理健康助手 —— Docker Compose 一键部署
 #
-# 拓扑：frontend(nginx:80) ──反代 /api、/uploads──> server(:1236) ──> mysql:8.4
-#       mysql 首次启动自动执行 ai-server/sql/schema.sql 建表（幂等脚本，只初始化一次）
+# 拓扑：frontend(nginx:80) ──反代 /api、/uploads──> server(Java:1236) ──> mysql:8.4 + redis:7
+#       mysql 首次启动自动执行 ai-server/sql/schema.sql 建表
+#       redis 只服务记忆写入的跨实例锁（可选能力；server 未配 REDIS_URL 时完全不依赖它）
 #
 # 使用：先在【项目根目录】创建 .env 填入 JIEYU_DB_PASSWORD / JWT_SECRET 等（模板见 docs/部署手册.md），
 #       再执行 docker compose up -d --build。根目录 .env 只做 compose 变量注入，不会进任何镜像。
 #
-# 注意：ai-server 的 config.ts 只把 .env 作为本地兜底，容器环境变量优先。
+# 容器环境变量优先于后端工作目录中的 .env。
 
 services:
   mysql:
     image: mysql:8.4
     container_name: jieyu-mysql
     restart: unless-stopped
+    ports:
+      # 供本机 DataGrip/Navicat 等客户端直连；只绑定本机回环地址，不暴露到公网。
+      # 本机 3306 已被 Windows 自装的 MySQL 占用，故映射到 13306。
+      - "127.0.0.1:13306:3306"
     environment:
       MYSQL_ROOT_PASSWORD: ${JIEYU_DB_PASSWORD:?请在根目录 .env 中设置 JIEYU_DB_PASSWORD}
       MYSQL_DATABASE: mental_health_assistant
@@ -22,7 +27,7 @@ services:
       - --collation-server=utf8mb4_unicode_ci
     volumes:
       - mysql-data:/var/lib/mysql
-      # 首次启动自动建表（12 张表，幂等）
+      # 首次启动自动建表
       - ./ai-server/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"]
@@ -31,34 +36,63 @@ services:
       retries: 30
       start_period: 30s
 
+  redis:
+    image: redis:7-alpine
+    container_name: jieyu-redis
+    restart: unless-stopped
+    ports:
+      # 供本机调试直连（redis-cli 等）；只绑定回环地址，不暴露到公网。
+      # 容器内部服务之间走 redis:6379，这个映射只是给宿主机调试用。
+      - "127.0.0.1:16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
   server:
     build: ./ai-server
     container_name: jieyu-server
     restart: unless-stopped
     environment:
-      NODE_ENV: production
       SERVER_PORT: "1236"
       DB_HOST: mysql
       DB_PORT: "3306"
       DB_NAME: mental_health_assistant
       DB_USER: root
       DB_PASSWORD: ${JIEYU_DB_PASSWORD:?请在根目录 .env 中设置 JIEYU_DB_PASSWORD}
+      DB_URL: jdbc:mysql://mysql:3306/mental_health_assistant?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+      DB_USERNAME: root
       JWT_SECRET: ${JWT_SECRET:?请在根目录 .env 中设置 JWT_SECRET（至少32位随机字符）}
       JWT_EXPIRATION: ${JWT_EXPIRATION:-86400000}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost}
+      JWT_ISSUER: mental-health-assistant
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://127.0.0.1,http://localhost:${FRONTEND_PORT:-80},http://127.0.0.1:${FRONTEND_PORT:-80}}
       # AI 相关：全部不填时 AI_ENABLED=false，走内置模拟回复（演示模式）
       AI_ENABLED: ${AI_ENABLED:-false}
-      AI_BASE_URL: ${AI_BASE_URL:-}
-      AI_MODEL: ${AI_MODEL:-}
-      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.deepseek.com}
+      AI_MODEL: ${AI_MODEL:-deepseek-flash}
+      AI_API_KEY: ${AI_API_KEY:-${DEEPSEEK_API_KEY:-}}
       RAG_ENABLED: ${RAG_ENABLED:-true}
       EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-}
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
       EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
       RERANK_MODEL: ${RERANK_MODEL:-}
+      RERANK_BASE_URL: ${RERANK_BASE_URL:-}
+      RERANK_API_KEY: ${RERANK_API_KEY:-}
       REWRITE_MODEL: ${REWRITE_MODEL:-}
+      REWRITE_BASE_URL: ${REWRITE_BASE_URL:-}
+      REWRITE_API_KEY: ${REWRITE_API_KEY:-}
       REWRITE_STRATEGY: ${REWRITE_STRATEGY:-concat}
       MEMORY_ENABLED: ${MEMORY_ENABLED:-true}
+      MEMORY_BASE_URL: ${MEMORY_BASE_URL:-}
+      MEMORY_MODEL: ${MEMORY_MODEL:-}
+      MEMORY_API_KEY: ${MEMORY_API_KEY:-}
+      MEMORY_MIN_SCORE: ${MEMORY_MIN_SCORE:-0.3}
+      MEMORY_BELIEF_MIN_SCORE: ${MEMORY_BELIEF_MIN_SCORE:-0.4}
+      # 记忆写入的跨实例互斥锁（默认指向本 compose 内的 redis 服务；
+      # 不需要多实例互斥时可改指到外部 Redis，或删除本行退回单实例语义）
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
       # 初始管理员（库里没有管理员时创建；密码需 ≥12 位，否则跳过创建）
       ADMIN_INIT: ${ADMIN_INIT:-true}
       ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
@@ -69,6 +103,8 @@ services:
       - uploads:/app/uploads
     depends_on:
       mysql:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1:1236/api/health/ready >/dev/null 2>&1 || exit 1"]

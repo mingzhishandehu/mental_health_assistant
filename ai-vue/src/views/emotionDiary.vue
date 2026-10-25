@@ -129,6 +129,9 @@
                         <div class="history-time">
                             <div>记录日期：{{ formatDate(item.diaryDate) }}</div>
                             <div>提交时间：{{ formatDateTime(item.createdAt) }}</div>
+                            <el-button text type="danger" size="small" class="history-delete" @click.stop="confirmDeleteDiary(item)">
+                                <el-icon><Delete /></el-icon> 删除
+                            </el-button>
                         </div>
                     </div>
                 </div>
@@ -197,10 +200,10 @@
 </template>
 
 <script setup>
-import { dayjs, ElMessage } from 'element-plus'
+import { dayjs, ElMessage, ElMessageBox } from 'element-plus'
 import { ref, reactive, computed, onMounted } from 'vue'
-import { addEmotionDiary, getMyEmotionDiaryPage } from '@/api/frontend'
-import { Notification, EditPen, Moon, Lightning, Select, Calendar, MagicStick } from '@element-plus/icons-vue'
+import { addEmotionDiary, deleteMyEmotionDiary, getMyEmotionDiaryPage } from '@/api/frontend'
+import { Notification, EditPen, Moon, Lightning, Select, Calendar, MagicStick, Delete } from '@element-plus/icons-vue'
 
 const emotionStatus = ['绝望崩溃', '消沉抑郁', '焦虑烦躁', '低落不悦', '平静淡然', '轻松惬意', '愉悦舒心', '欢欣满足', '兴奋欣喜', '极致幸福']
 
@@ -333,6 +336,26 @@ const handleHistoryPageChange = (page) => {
 const showHistoryDetail = (item) => {
     currentHistory.value = item
     detailDialogVisible.value = true
+}
+
+const confirmDeleteDiary = async (item) => {
+    try {
+        await ElMessageBox.confirm('删除后，这条情绪日记及其分析将无法恢复。确定删除吗？', '删除情绪日记', {
+            type: 'warning',
+            confirmButtonText: '删除',
+            cancelButtonText: '取消',
+        })
+        await deleteMyEmotionDiary(item.id)
+        historyList.value = historyList.value.filter((record) => record.id !== item.id)
+        historyPagination.total = Math.max(0, historyPagination.total - 1)
+        if (currentHistory.value?.id === item.id) {
+            currentHistory.value = null
+            detailDialogVisible.value = false
+        }
+        ElMessage.success('情绪日记已删除')
+    } catch {
+        // 取消/关闭不提示；接口失败已由请求拦截器统一报错
+    }
 }
 
 const submit = async () => {
@@ -630,6 +653,10 @@ onMounted(() => {
                     line-height: 1.8;
                     color: var(--color-text-muted);
                     text-align: right;
+
+                    .history-delete {
+                        margin-top: var(--space-2);
+                    }
                 }
             }
         }

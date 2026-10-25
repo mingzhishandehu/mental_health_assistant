@@ -1,6 +1,6 @@
 # ai-vue —— 解愠 · AI 心理健康助手 前端
 
-Vue 3 + Vite 7 + Element Plus 的单页应用，对接 `ai-server`（Express, 端口 1236）。
+Vue 3 + Vite 7 + Element Plus 的单页应用，对接 `ai-server`（Spring Boot, 端口 1236）。
 开发模式下 `/api` 与 `/uploads` 由 Vite 代理到后端，前端代码里不出现后端地址。
 
 ## 技术栈

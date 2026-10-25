@@ -149,7 +149,7 @@ const handleEdit = (row) => {
         getArticleDetail(row.id).then(res => {
             currentArticle.value = res
             dialogVisible.value = true
-        })
+        }).catch(() => { /* 拦截器已提示 */ })
     }
 }
 

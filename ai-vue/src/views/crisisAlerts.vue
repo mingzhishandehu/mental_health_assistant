@@ -49,15 +49,42 @@
                 :class="[`level-${alert.level}`, { handled: alert.status === 'handled' }]"
             >
                 <div class="alert-head">
-                    <!-- 等级直接叫「红色警报 / 黄色警报」—— 用颜色命名比"高危/需关注"
-                         更直白，管理员扫一眼就知道轻重。后面再跟上具体分数：
-                         同样红色，91 分和 86 分也该分个先后。 -->
-                    <span class="level-tag">
-                        {{ alert.level === 'high' ? '红色警报' : '黄色警报' }}
+                    <!-- 三级：危机（红）/ 预警（黄）/ 关注（蓝）——
+                         对应三种完全不同的响应速度：马上冲过去 / 当天处理 / 记下来找时间看。
+                         后面跟具体分数：同为危机，91 分和 86 分也该分个先后。 -->
+                    <span class="level-tag" :class="`level-tag--${alert.level}`">
+                        {{ LEVEL_LABEL[alert.level] || alert.level }}
                         <template v-if="alert.riskScore != null">{{ alert.riskScore }}分</template>
+                    </span>
+
+                    <!-- ★ 规则演示模式标识：没有 AI Key 时判据来自关键词规则，
+                         **没经过模型复核**。必须让管理员知道 —— 否则他会以为
+                         这条的判断力和有模型时一样。 -->
+                    <span
+                        v-if="alert.detectionMode === 'rule'"
+                        class="rule-badge"
+                        title="未配置可用的 AI Key，本条由关键词规则给出，未经模型复核"
+                    >
+                        规则判定
+                    </span>
+
+                    <!-- 超时升级痕迹：从哪一级升上来的 -->
+                    <span v-if="alert.escalatedFrom" class="escalated-badge">
+                        由{{ LEVEL_LABEL[alert.escalatedFrom] || alert.escalatedFrom }}升级
                     </span>
                     <span class="alert-user">{{ alert.userSnapshot || `用户 #${alert.userId}` }}</span>
                     <span class="alert-time">{{ formatTime(alert.createdAt) }}</span>
+
+                    <!-- 处理时限：还有多久 / 已超时。
+                         "超时"由后端算（SQL 里比 NOW()），前端只负责显示 ——
+                         浏览器时钟和服务器有偏差时，前端算出来的会不准。 -->
+                    <span
+                        v-if="alert.status === 'pending' && alert.dueAt"
+                        class="due-badge"
+                        :class="{ 'is-overdue': alert.overdue }"
+                    >
+                        {{ alert.overdue ? '⚠ 已超时' : `剩 ${formatRemain(alert.dueAt)}` }}
+                    </span>
                     <!-- 已处理时说明是谁处理的、什么时候 —— 两个人值班时能一眼看出是谁盖的章 -->
                     <span class="alert-status" v-if="alert.status === 'handled'">
                         已由 {{ alert.handledByName || alert.handledByUsername || '管理员' }}
@@ -115,6 +142,13 @@
                     <el-button v-else size="small" @click="markUnhandled(alert)">撤回处理</el-button>
                 </div>
 
+                <!-- 处理结论：这才是"下一个人接手时"真正需要看的东西 -->
+                <div v-if="alert.handleNote" class="handle-note">
+                    <span class="note-label">处理备注</span>
+                    <p class="note-body">{{ alert.handleNote }}</p>
+                    <p v-if="alert.referral" class="note-referral">转介：{{ alert.referral }}</p>
+                </div>
+
                 <!-- 完整对话：只看到孤零零一句「我想死」判断不了严重性，
                      要能看到前因后果才知道该不该立刻介入。
                      两类管理员都能展开 —— 这是危机场景下刻意打破的隔离。 -->
@@ -141,6 +175,35 @@
                 </div>
             </div>
         </div>
+
+        <!-- 处理弹框。
+             为什么不用 MessageBox.prompt：它只能收一个输入框，而"处理备注"和
+             "转介记录"是两件事 —— 前者说做了什么，后者说转给了谁。 -->
+        <el-dialog v-model="handleDialog.visible" title="处理这条预警" width="540px">
+            <el-form label-position="top">
+                <el-form-item label="处理备注">
+                    <el-input
+                        v-model="handleDialog.note"
+                        type="textarea"
+                        :rows="4"
+                        maxlength="500"
+                        show-word-limit
+                        placeholder="做了什么、对方现在状态如何？例如：已电话联系本人，情绪较稳定，约定明天下午再跟进一次"
+                    />
+                </el-form-item>
+                <el-form-item label="转介记录（可选）">
+                    <el-input
+                        v-model="handleDialog.referral"
+                        maxlength="120"
+                        placeholder="例如：转介院心理咨询中心 / 已通知辅导员"
+                    />
+                </el-form-item>
+            </el-form>
+            <template #footer>
+                <el-button @click="handleDialog.visible = false">取消</el-button>
+                <el-button type="primary" @click="confirmHandle">确认已处理</el-button>
+            </template>
+        </el-dialog>
     </div>
 </template>
 
@@ -190,9 +253,49 @@ const onTabChange = () => {
     load()
 }
 
-const markHandled = async (alert) => {
-    await handleCrisisAlert(alert.id)
-    ElMessage.success('已标记为处理')
+/** 三级风险的显示名，和后端 LEVEL_LABEL 保持一致 */
+const LEVEL_LABEL = { crisis: '危机', alert: '预警', concern: '关注' }
+
+/** 距时限还有多久。超时的判定由后端给（overdue 字段），这里只算"还剩多少" */
+const formatRemain = (dueAt) => {
+    const diff = new Date(dueAt).getTime() - Date.now()
+    if (diff <= 0) return '0 分钟'
+    const minutes = Math.floor(diff / 60000)
+    if (minutes < 60) return `${minutes} 分钟`
+    const hours = Math.floor(minutes / 60)
+    if (hours < 24) return `${hours} 小时`
+    return `${Math.floor(hours / 24)} 天`
+}
+
+/** 处理弹框：备注必填、转介可选 */
+const handleDialog = reactive({ visible: false, alertId: 0, note: '', referral: '' })
+
+const markHandled = (alert) => {
+    handleDialog.alertId = alert.id
+    handleDialog.note = ''
+    handleDialog.referral = ''
+    handleDialog.visible = true
+}
+
+/**
+ * 确认处理。
+ *
+ * **备注必填** —— 这是刻意的。"已处理"三个字没有信息量，
+ * 而下一个接手的人需要知道的是"你做了什么、对方现在怎么样"。
+ * 一次点击就盖过去，等于把问题藏起来了。
+ */
+const confirmHandle = async () => {
+    const note = handleDialog.note.trim()
+    if (!note) {
+        ElMessage.warning('请填写处理备注 —— 只点"已处理"的话，下一个人不知道发生了什么')
+        return
+    }
+    await handleCrisisAlert(handleDialog.alertId, {
+        note,
+        referral: handleDialog.referral.trim(),
+    })
+    handleDialog.visible = false
+    ElMessage.success('已记录处理结果')
     load()
 }
 
@@ -356,14 +459,25 @@ onUnmounted(stopAll)
        只靠左侧色带需要逐条去看，染上底色才能"扫一眼就知道哪条是红的"。
        底色用 light-9（最淡的一档），够醒目又不刺眼；
        而且 Element Plus 的暗色变量会自动把它压暗，深色主题下不会变成一片亮块。 */
+    /* 三级配色。默认按最低档（关注）渲染，往上覆盖 ——
+       这样将来再加档位时，最坏情况是"显示成最低档"，不会变成没有样式。
+         关注 → 蓝灰（安静，不催人）
+         预警 → 黄（当天要处理）
+         危机 → 红（马上冲过去） */
     .alert-item {
         padding: var(--space-4) var(--space-5);
         border-radius: var(--radius-md);
-        border: 1px solid var(--el-color-warning-light-7);
-        border-left: 4px solid var(--el-color-warning);
-        background: var(--el-color-warning-light-9);
+        border: 1px solid var(--el-color-info-light-7);
+        border-left: 4px solid var(--el-color-info);
+        background: var(--el-color-info-light-9);
 
-        &.level-high {
+        &.level-alert {
+            border-color: var(--el-color-warning-light-7);
+            border-left-color: var(--el-color-warning);
+            background: var(--el-color-warning-light-9);
+        }
+
+        &.level-crisis {
             border-color: var(--el-color-danger-light-7);
             border-left-color: var(--el-color-danger);
             background: var(--el-color-danger-light-9);
@@ -383,12 +497,50 @@ onUnmounted(stopAll)
                 padding: 2px 8px;
                 border-radius: var(--radius-xs);
                 font-size: 12px;
-                color: #fff;
-                background: var(--el-color-warning);
+                color: var(--el-color-white);
+                background: var(--el-color-info); // 默认 = 关注
+
+                &.level-tag--alert {
+                    background: var(--el-color-warning);
+                }
+                &.level-tag--crisis {
+                    background: var(--el-color-danger);
+                }
             }
 
-            .level-high & .level-tag {
-                background: var(--el-color-danger);
+            /* 「规则判定」标识：没有 AI Key 时的降级提示。
+               用虚线框 —— 视觉上就表示"这条不是常规判断"，
+               不用点开也能看出它和模型判的那条不一样。 */
+            .rule-badge {
+                padding: 1px 6px;
+                border-radius: var(--radius-xs);
+                border: 1px dashed var(--el-color-warning);
+                font-size: 11px;
+                color: var(--el-color-warning-dark-2);
+                background: var(--el-color-warning-light-8);
+            }
+
+            .escalated-badge {
+                padding: 1px 6px;
+                border-radius: var(--radius-xs);
+                font-size: 11px;
+                color: var(--el-color-danger-dark-2);
+                background: var(--el-color-danger-light-8);
+            }
+
+            .due-badge {
+                padding: 1px 6px;
+                border-radius: var(--radius-xs);
+                font-size: 11px;
+                color: var(--color-text-muted);
+                background: var(--color-surface-alt);
+
+                /* 超时：满色红底，一眼能挑出来 */
+                &.is-overdue {
+                    color: var(--el-color-white);
+                    background: var(--el-color-danger);
+                    font-weight: var(--font-weight-semibold);
+                }
             }
 
             .alert-user {
@@ -485,6 +637,39 @@ onUnmounted(stopAll)
             }
         }
 
+        /* 处理备注。和对话框、联系方式块一致，用内嵌浅色块 —— 卡片本身是染色的。
+           左边一条绿线：一眼能分清"这是我同事的处理结论"，不是原始数据。 */
+        .handle-note {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border-light);
+            border-left: 3px solid var(--el-color-success);
+
+            .note-label {
+                display: block;
+                margin-bottom: 4px;
+                font-size: 12px;
+                color: var(--color-text-muted);
+            }
+
+            .note-body {
+                margin: 0;
+                font-size: 13px;
+                line-height: 1.7;
+                color: var(--color-text-primary);
+                white-space: pre-wrap;
+                word-break: break-word;
+            }
+
+            .note-referral {
+                margin: 6px 0 0;
+                font-size: 12px;
+                color: var(--color-text-secondary);
+            }
+        }
+
         /* 完整对话。做成可滚动的固定高度：
            一次预警可能有几百条消息，不限制高度会把页面拉得没法用。
            重点在**用户说了什么**，所以用户消息正常显示、AI 回复降低对比度。 */
@@ -543,6 +728,21 @@ onUnmounted(stopAll)
                 color: var(--color-text-muted);
             }
         }
+    }
+}
+
+@media (max-width: 900px) {
+    .crisis-page {
+        padding: var(--space-4);
+
+        .crisis-banner { flex-wrap: wrap; }
+        .crisis-banner .banner-hint { margin-left: 0; }
+        .alert-item .alert-head,
+        .alert-item .alert-contact,
+        .alert-item .alert-foot { flex-wrap: wrap; }
+        .alert-item .alert-head .alert-status { margin-left: 0; }
+        .alert-item .alert-contact { overflow-wrap: anywhere; }
+        .alert-item .alert-foot .alert-keywords { flex-basis: 100%; }
     }
 }
 </style>
