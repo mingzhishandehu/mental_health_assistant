@@ -69,7 +69,7 @@ npm run preview    # 本地预览构建产物
 
 | 变量 | 默认 | 说明 |
 |---|---|---|
-| `VITE_API_TARGET` | http://localhost:1236 | 开发代理目标。注意：vite.config.js 在配置阶段读取它，**写进 .env 不生效**，需用系统环境变量设置；不改即用默认值 |
+| `VITE_API_TARGET` | http://localhost:1236 | `/api` 和 `/uploads` 的开发代理目标。可写入 `.env`，启动时已有的环境变量优先，修改后需重启 Vite |
 | `VITE_FILE_BASE_URL` | 空（同源 /uploads） | 图片等静态资源 URL 前缀，独立文件服务时填完整 URL |
 
 ## 目录结构

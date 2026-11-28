@@ -5,7 +5,7 @@
 #       redis 只服务记忆写入的跨实例锁（可选能力；server 未配 REDIS_URL 时完全不依赖它）
 #
 # 使用：先在【项目根目录】创建 .env 填入 JIEYU_DB_PASSWORD / JWT_SECRET 等（模板见 docs/部署手册.md），
-#       再执行 docker compose up -d --build。根目录 .env 只做 compose 变量注入，不会进任何镜像。
+#       再执行 docker compose up --build --wait --wait-timeout 300。根目录 .env 只做 compose 变量注入，不会进任何镜像。
 #
 # 容器环境变量优先于后端工作目录中的 .env。
 
@@ -30,7 +30,7 @@ services:
       # 首次启动自动建表
       - ./ai-server/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"]
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysql --protocol=TCP --host=127.0.0.1 --user=root --database="$$MYSQL_DATABASE" --connect-timeout=2 --execute="SELECT 1" >/dev/null']
       interval: 5s
       timeout: 3s
       retries: 30
@@ -57,6 +57,8 @@ services:
     restart: unless-stopped
     environment:
       SERVER_PORT: "1236"
+      SERVER_SHUTDOWN: graceful
+      SPRING_LIFECYCLE_TIMEOUT_PER_SHUTDOWN_PHASE: 30s
       DB_HOST: mysql
       DB_PORT: "3306"
       DB_NAME: mental_health_assistant
@@ -112,7 +114,7 @@ services:
       timeout: 5s
       retries: 10
       start_period: 20s
-    stop_grace_period: 15s
+    stop_grace_period: 45s
 
   frontend:
     build: ./ai-vue
@@ -123,6 +125,12 @@ services:
     depends_on:
       server:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/index.html && wget -q -O /dev/null http://127.0.0.1/api/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
     stop_grace_period: 15s
 
 volumes:

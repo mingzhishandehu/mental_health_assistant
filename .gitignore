@@ -4,8 +4,8 @@ dist/
 
 # ===== 环境与密钥（任何目录下的 .env 都不进库）=====
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # ===== 运行时数据与日志 =====
 uploads/

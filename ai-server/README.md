@@ -31,6 +31,8 @@ java -jar target/ai-server.jar
 
 完整样例见 `.env.example`。真实凭据仅保存在本地 `.env` 或部署环境中。
 
+Windows 可运行 `start-backend.cmd`，也可以追加 `--server.port=端口`；脚本会切换到后端目录并保留配置和命令行覆盖。
+
 ## 接口
 
 普通 JSON 响应统一为 `{code,msg,data}`，`code` 是字符串，`200` 表示成功。认证使用 `Authorization: Bearer <token>`。
