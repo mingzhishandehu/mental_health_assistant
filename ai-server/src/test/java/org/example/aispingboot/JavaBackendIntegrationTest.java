@@ -150,6 +150,28 @@ class JavaBackendIntegrationTest {
         assertThat(ok(call(HttpMethod.GET, "/api/data-analytics/trace-stats", null, admin.token)).has("latency")).isTrue();
     }
 
+    @Test void weeklyMoodCreatesAnActionableAdminReminderWithoutDisclosingDiaryContent() {
+        Account user = fixtureAccount(1), admin = admin();
+        var start = java.time.LocalDate.now().minusDays(10);
+        for (int day = 0; day < 8; day++) {
+            ok(call(HttpMethod.POST, "/api/emotion-diary",
+                    Map.of("diaryDate", start.plusDays(day).toString(), "moodScore", 5, "diaryContent", "private entry"), user.token));
+        }
+        var alerts = ok(call(HttpMethod.GET, "/api/crisis/alerts?status=pending", null, admin.token));
+        var matching = alerts.findParents("userId").stream().filter(row -> row.path("userId").asLong() == user.id).toList();
+        assertThat(matching).hasSize(1);
+        JsonNode alert = matching.get(0);
+        assertThat(alert.path("reason").asText()).isEqualTo("此用户连续一周心情低于60分");
+        assertThat(alert.path("level").asText()).isEqualTo("concern");
+        assertThat(alert.path("detectionMode").asText()).isEqualTo("weekly_mood");
+        assertThat(alert.toString()).doesNotContain("private entry");
+        String path = "/api/crisis/alerts/" + alert.path("id").asLong();
+        assertThat(ok(call(HttpMethod.GET, path + "/messages", null, admin.token)).size()).isZero();
+        assertThat(call(HttpMethod.GET, "/api/crisis/alerts", null, user.token).getBody().path("code").asText()).isNotEqualTo("200");
+        ok(call(HttpMethod.PUT, path + "/handle", Map.of("note", "已联系用户"), admin.token));
+        assertThat(jdbc.queryForObject("SELECT status FROM crisis_alert WHERE user_id=?", String.class, user.id)).isEqualTo("handled");
+    }
+
     @Test void crisisContactAccessIsAuditedAndSuperAdminPermissionsRefreshImmediately() {
         Account victim = register(), admin = admin();
         String session = ok(call(HttpMethod.POST, "/api/psychological-chat/session/start", Map.of("initialMessage", "你好"), victim.token)).path("sessionId").asText();
@@ -439,10 +461,12 @@ class JavaBackendIntegrationTest {
         return new Account(user.path("id").asLong(), name, login.path("token").asText());
     }
 
-    private Account admin() {
+    private Account admin() { return fixtureAccount(2); }
+
+    private Account fixtureAccount(int userType) {
         String name = "a" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-        jdbc.update("INSERT INTO `user`(username,email,password,nickname,user_type,status) VALUES(?,?,?,'测试管理员',2,1)",
-                name, name + "@example.test", new BCryptPasswordEncoder().encode("test-password-123"));
+        jdbc.update("INSERT INTO `user`(username,email,password,nickname,user_type,status) VALUES(?,?,?,'测试账号',?,1)",
+                name, name + "@example.test", new BCryptPasswordEncoder().encode("test-password-123"), userType);
         JsonNode login = ok(call(HttpMethod.POST, "/api/user/login", Map.of("username", name, "password", "test-password-123"), null));
         return new Account(login.path("userInfo").path("id").asLong(), name, login.path("token").asText());
     }

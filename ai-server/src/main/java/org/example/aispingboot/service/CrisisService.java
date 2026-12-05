@@ -203,6 +203,7 @@ public class CrisisService {
     public List<Map<String, Object>> sessionMessagesByAlert(long alertId, HttpServletRequest request) {
         AuthContext.requireAdmin();
         Map<String, Object> alert = alert(alertId);
+        if (alert.get("sessionId") == null) return List.of();
         long sessionId = ((Number) alert.get("sessionId")).longValue();
         privacy.recordAdminAccess(request, ((Number) alert.get("userId")).longValue(), "session", sessionId, "read");
         return jdbc.queryForList("SELECT id,sender_type AS senderType,content,emotion_tag AS emotionTag,created_at AS createdAt "

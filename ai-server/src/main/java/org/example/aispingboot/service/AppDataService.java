@@ -22,6 +22,9 @@ public class AppDataService {
     @Autowired
     private EmotionService emotionService;
 
+    @Autowired
+    private DiaryEntryService diaryEntries;
+
     public AppDataService(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
@@ -125,9 +128,6 @@ public class AppDataService {
 
     public Map<String, Object> addDiary(Map<String, Object> data) {
         Long userId = AuthContext.currentUserId();
-        if (jdbcTemplate.queryForList("SELECT id FROM `user` WHERE id=?", userId).isEmpty()) {
-            throw new BusinessException("账户不存在");
-        }
         String date = text(data.get("diaryDate"));
         Integer score = diaryScore(data.get("moodScore"), "情绪评分", 1, 10, false);
         if (date.isBlank() || score == null) throw new BusinessException("日期和情绪评分不能为空");
@@ -141,25 +141,10 @@ public class AppDataService {
         Integer stressLevel = diaryScore(data.get("stressLevel"), "压力水平", 0, 5, true);
         if (text(data.get("dominantEmotion")).length() > 50 || text(data.get("emotionTriggers")).length() > 1000
                 || text(data.get("diaryContent")).length() > 2000) throw new BusinessException("400", "日记内容超过长度限制");
-        GeneratedKeyHolder keys = new GeneratedKeyHolder();
-        jdbcTemplate.update(connection -> {
-            var statement = connection.prepareStatement("INSERT INTO emotion_diary(user_id, diary_date, mood_score, dominant_emotion, emotion_triggers, diary_content, sleep_quality, stress_level) VALUES(?,?,?,?,?,?,?,?)",
-                    java.sql.Statement.RETURN_GENERATED_KEYS);
-            statement.setLong(1, userId);
-            statement.setDate(2, diaryDate);
-            statement.setInt(3, score);
-            statement.setString(4, text(data.get("dominantEmotion")));
-            statement.setString(5, text(data.get("emotionTriggers")));
-            statement.setString(6, text(data.get("diaryContent")));
-            statement.setObject(7, sleepQuality);
-            statement.setObject(8, stressLevel);
-            return statement;
-        }, keys);
-        Number diaryId = keys.getKey();
-        if (diaryId == null) throw new BusinessException("日记保存失败");
         String dominant = text(data.get("dominantEmotion"));
         String triggers = text(data.get("emotionTriggers"));
         String content = text(data.get("diaryContent"));
+        long diaryId = diaryEntries.save(userId, diaryDate, score, dominant, triggers, content, sleepQuality, stressLevel);
         String input = "今日主要情绪：" + (dominant.isEmpty() ? "未标记" : dominant) + "，情绪评分：" + score + "/10"
                 + (triggers.isBlank() ? "" : "\n情绪触发因素：" + triggers)
                 + (content.isBlank() ? "" : "\n今日感想：" + content);
@@ -171,8 +156,19 @@ public class AppDataService {
         } catch (RuntimeException exception) {
             return Map.of("success", true);
         }
-        jdbcTemplate.update("UPDATE emotion_diary SET ai_emotion_analysis=? WHERE id=? AND user_id=?", serialize(analysis), diaryId.longValue(), userId);
+        jdbcTemplate.update("UPDATE emotion_diary SET ai_emotion_analysis=? WHERE id=? AND user_id=?", serialize(analysis), diaryId, userId);
         return Map.of("success", true);
+    }
+
+    // 补查上线前已有的记录，以及进入当前日期的预填日记。
+    @org.springframework.scheduling.annotation.Scheduled(initialDelay = 60_000, fixedDelay = 3_600_000)
+    public void reviewRecentMoodWeeks() {
+        LocalDate today = jdbcTemplate.queryForObject("SELECT CURRENT_DATE", Date.class).toLocalDate();
+        var users = jdbcTemplate.queryForList("""
+                SELECT user_id FROM emotion_diary WHERE diary_date BETWEEN ? AND ? AND mood_score<6
+                GROUP BY user_id HAVING COUNT(DISTINCT diary_date)>=7
+                """, Long.class, Date.valueOf(today.minusDays(7)), Date.valueOf(today));
+        for (long userId : users) diaryEntries.review(userId, today.minusDays(1));
     }
 
     public Map<String, Object> myDiaryPage(Map<String, String> params) {

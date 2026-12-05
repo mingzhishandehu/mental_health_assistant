@@ -85,7 +85,8 @@ CREATE TABLE IF NOT EXISTS `consultation_session` (
 CREATE TABLE IF NOT EXISTS `crisis_alert` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `user_id` bigint NOT NULL COMMENT '出现危机的用户',
-  `session_id` bigint NOT NULL,
+  `session_id` bigint DEFAULT NULL,
+  `mood_week_end` date DEFAULT NULL,
   `message_id` bigint DEFAULT NULL COMMENT '触发预警的那条消息',
   `level` varchar(16) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'crisis' COMMENT 'crisis=危机，alert=预警，concern=关注',
   `reason` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '判断依据（模型给出的理由）',

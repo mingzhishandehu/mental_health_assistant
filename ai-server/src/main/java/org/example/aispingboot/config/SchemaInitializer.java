@@ -45,6 +45,13 @@ public class SchemaInitializer implements CommandLineRunner {
                 }
             }
             if (!missing.isEmpty()) throw new IllegalStateException("数据库缺少必要数据表：" + String.join(", ", missing) + "；请先执行 SQL 初始化或启用 AUTO_MIGRATE");
+            try (Connection connection = dataSource.getConnection();
+                 var endDate = connection.getMetaData().getColumns(connection.getCatalog(), null, "crisis_alert", "mood_week_end");
+                 var session = connection.getMetaData().getColumns(connection.getCatalog(), null, "crisis_alert", "session_id")) {
+                if (!endDate.next() || !session.next() || session.getInt("NULLABLE") != java.sql.DatabaseMetaData.columnNullable) {
+                    throw new IllegalStateException("请按部署手册升级 crisis_alert，或启用 AUTO_MIGRATE");
+                }
+            }
             return;
         }
         // 每张表独立检查，让已有部分表的数据库也能补齐结构。
@@ -66,8 +73,15 @@ public class SchemaInitializer implements CommandLineRunner {
         ensureColumn("crisis_alert", "escalated_at", "DATETIME NULL");
         ensureColumn("crisis_alert", "due_at", "DATETIME NULL");
         ensureColumn("crisis_alert", "detection_mode", "VARCHAR(16) NOT NULL DEFAULT 'model'");
+        ensureColumn("crisis_alert", "mood_week_end", "DATE NULL");
+        try (Connection connection = dataSource.getConnection();
+             var column = connection.getMetaData().getColumns(connection.getCatalog(), null, "crisis_alert", "session_id")) {
+            if (column.next() && column.getInt("NULLABLE") == java.sql.DatabaseMetaData.columnNoNulls) {
+                jdbc.execute("ALTER TABLE crisis_alert MODIFY COLUMN session_id BIGINT NULL");
+            }
+        }
         jdbc.update("UPDATE crisis_alert SET level=CASE WHEN level='high' THEN 'crisis' WHEN level='medium' THEN 'alert' ELSE level END WHERE level IN ('high','medium')");
-        jdbc.update("UPDATE crisis_alert SET due_at=DATE_ADD(created_at, INTERVAL (CASE WHEN level='crisis' THEN 30 WHEN level='alert' THEN 1440 ELSE 4320 END) MINUTE) WHERE due_at IS NULL AND status='pending'");
+        jdbc.update("UPDATE crisis_alert SET due_at=DATE_ADD(created_at, INTERVAL (CASE WHEN level='crisis' THEN 30 WHEN level='alert' THEN 1440 ELSE 4320 END) MINUTE) WHERE due_at IS NULL AND status='pending' AND detection_mode<>'weekly_mood'");
     }
 
     private Set<String> createMissingTables(List<String> statements) throws Exception {

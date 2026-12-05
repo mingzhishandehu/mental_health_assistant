@@ -63,7 +63,7 @@
                     <div><strong>重要提示：不提供医学诊断</strong><span>解愠是 AI 心理健康陪伴工具，不能替代医生、心理治疗师或紧急服务，也不会给出医学诊断或处方。</span></div>
                 </div>
                 <ul class="privacy-points">
-                    <li><strong>数据用途：</strong>仅用于生成回复、情绪分析和记忆功能；你可以随时删除会话、日记、记忆和账号。</li>
+                    <li><strong>数据用途：</strong>仅用于生成回复、情绪分析、关怀跟进和记忆功能；连续七天每天的日记评分都低于 6/10 时，管理员会收到你的账号标识和跟进原因。你可以随时删除会话、日记、记忆和账号。</li>
                     <li><strong>数据保留：</strong>会话保留 365 天、日记保留 730 天；长期记忆在你删除前保留。到期数据会自动清理，删除操作会立即提交清理任务。</li>
                     <li><strong>管理员访问：</strong>仅在安全、故障排查或依法合规需要时访问，访问目的、人员和时间会留下审计记录，记录保留 730 天。</li>
                     <li><strong>危机情况：</strong>如果你或他人正处于危险中，请立即联系 110/120、当地危机热线或学校心理中心。</li>
@@ -110,7 +110,7 @@ const privacyExpanded = ref(false)
 // 主动打开（如点导航"隐私与数据"）时允许直接关闭；首次使用的强提醒则必须勾选同意才能走
 const canDismiss = ref(false)
 // 兜底版本号；正常以 GET /privacy/policy 返回的为准，避免前后端各写一份导致漂移
-const PRIVACY_CONSENT_VERSION = '2026-10-07'
+const PRIVACY_CONSENT_VERSION = '2026-12-05'
 const policyVersion = ref(PRIVACY_CONSENT_VERSION)
 
 // 展示名：昵称 > 用户名 > 邮箱

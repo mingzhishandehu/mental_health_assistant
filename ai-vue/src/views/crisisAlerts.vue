@@ -2,7 +2,7 @@
     <div class="crisis-page">
         <PageHead
             title="高危预警"
-            subtitle="当对话中出现自伤、自杀或伤害他人的意图时，系统会在这里实时提示"
+            subtitle="查看对话风险预警和连续低心情提醒，联系用户并记录跟进结果"
         />
 
         <!-- 有待处理时的醒目标记。
@@ -23,7 +23,8 @@
                     <strong>{{ pendingMediumCount }}</strong> 条黄色警报
                 </template>
                 <template v-if="pendingCount > pendingHighCount + pendingMediumCount">
-                    、<strong>{{ pendingCount - pendingHighCount - pendingMediumCount }}</strong> 条其他
+                    <template v-if="pendingHighCount + pendingMediumCount > 0">、</template>
+                    <strong>{{ pendingCount - pendingHighCount - pendingMediumCount }}</strong> 条关注
                 </template>
                 待处理
             </span>
@@ -68,6 +69,8 @@
                         规则判定
                     </span>
 
+                    <span v-if="alert.detectionMode === 'weekly_mood'" class="rule-badge">情绪日记 · 关怀跟进</span>
+
                     <!-- 超时升级痕迹：从哪一级升上来的 -->
                     <span v-if="alert.escalatedFrom" class="escalated-badge">
                         由{{ LEVEL_LABEL[alert.escalatedFrom] || alert.escalatedFrom }}升级
@@ -96,7 +99,7 @@
                     <strong>判断依据：</strong>{{ alert.reason }}
                 </p>
 
-                <pre class="alert-excerpt">{{ alert.excerpt }}</pre>
+                <pre v-if="alert.excerpt" class="alert-excerpt">{{ alert.excerpt }}</pre>
 
                 <!-- 联系方式：默认只给掩码，完整值要点开才有。
                      危机干预需要能联系到人，但号码不该在列表里被一眼扫走 ——
@@ -126,8 +129,8 @@
                 </div>
 
                 <div class="alert-foot">
-                    <span class="alert-keywords">命中：{{ alert.matchedKeywords || '—' }}</span>
-                    <el-button size="small" @click="toggleFullDialog(alert)">
+                    <span v-if="alert.sessionId" class="alert-keywords">命中：{{ alert.matchedKeywords || '—' }}</span>
+                    <el-button v-if="alert.sessionId" size="small" @click="toggleFullDialog(alert)">
                         {{ expanded[alert.id] ? '收起完整对话' : '查看完整对话' }}
                     </el-button>
                     <el-button

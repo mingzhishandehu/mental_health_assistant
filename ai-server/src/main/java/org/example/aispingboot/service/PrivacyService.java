@@ -16,7 +16,7 @@ import java.util.Map;
 
 @Service
 public class PrivacyService {
-    public static final String POLICY_VERSION = "2026-10-07";
+    public static final String POLICY_VERSION = "2026-12-05";
     public static final List<Map<String, String>> CRISIS_RESOURCES = List.of(
             Map.of("type", "hotline", "name", "全国心理援助热线", "phone", "12356",
                     "description", "提供心理危机干预与情绪支持（以当地开通情况为准）"),
@@ -42,7 +42,7 @@ public class PrivacyService {
         retention.put("memoriesDays", null);
         retention.put("auditLogsDays", 730);
         retention.put("crisisAlertsDays", 365);
-        retention.put("description", "会话和日记分别保留 365 天和 730 天；长期记忆在用户删除前保留，可随时删除。高危预警随所属会话保留 365 天，管理员访问记录保留 730 天。");
+        retention.put("description", "会话和日记分别保留 365 天和 730 天；长期记忆在用户删除前保留，可随时删除。连续低心情关怀提醒保留 365 天，高危预警随所属会话保留 365 天，管理员访问记录保留 730 天。");
         return Map.of("version", POLICY_VERSION,
                 "disclaimer", "本服务仅提供一般性的情绪支持和信息，不提供医学诊断、治疗或处方。需要专业帮助时请联系持证专业人员。",
                 "retention", retention, "crisisResources", CRISIS_RESOURCES);
@@ -95,12 +95,16 @@ public class PrivacyService {
         events.publishEvent(new UserSessionsErased(userId, sessionIds));
         jdbc.update("DELETE FROM chat_trace WHERE user_id=?", userId);
         jdbc.update("DELETE m FROM consultation_message m INNER JOIN consultation_session s ON s.id=m.session_id WHERE s.user_id=?", userId);
-        jdbc.update("DELETE FROM crisis_alert WHERE user_id=?", userId);
+        jdbc.update("DELETE FROM crisis_alert WHERE user_id=? AND session_id IS NOT NULL", userId);
         jdbc.update("DELETE FROM consultation_session WHERE user_id=?", userId);
     }
 
+    @Transactional
     public void deleteDiaries() {
-        jdbc.update("DELETE FROM emotion_diary WHERE user_id=?", AuthContext.currentUserId());
+        long userId = AuthContext.currentUserId();
+        jdbc.queryForList("SELECT id FROM `user` WHERE id=? FOR UPDATE", userId);
+        jdbc.update("DELETE FROM emotion_diary WHERE user_id=?", userId);
+        jdbc.update("DELETE FROM crisis_alert WHERE user_id=? AND detection_mode='weekly_mood'", userId);
     }
 
     public void deleteDiary(long id) {
@@ -114,6 +118,7 @@ public class PrivacyService {
         memories.withUserLock(userId, () -> {
             jdbc.queryForList("SELECT id FROM `user` WHERE id=? FOR UPDATE", userId);
             deleteSessions(userId);
+            jdbc.update("DELETE FROM crisis_alert WHERE user_id=? AND session_id IS NULL", userId);
             for (String table : List.of("emotion_diary", "user_memory", "user_privacy_consent")) {
                 jdbc.update("DELETE FROM " + table + " WHERE user_id=?", userId);
             }

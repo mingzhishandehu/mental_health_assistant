@@ -60,7 +60,7 @@ class PrivacyServiceTest {
         privacy.deleteSessions();
         verify(memories).invalidatePending(42L);
         verify(memories).withUserLock(eq(42L), any(Runnable.class));
-        verify(jdbc).update("DELETE FROM crisis_alert WHERE user_id=?", 42L);
+        verify(jdbc).update("DELETE FROM crisis_alert WHERE user_id=? AND session_id IS NOT NULL", 42L);
         verify(jdbc).update("DELETE FROM consultation_session WHERE user_id=?", 42L);
         verify(events).publishEvent(argThat((Object event) -> event instanceof UserSessionsErased erased && erased.userId() == 42L));
     }
@@ -103,7 +103,7 @@ class PrivacyServiceTest {
         ordered.verify(memories).invalidatePending(42L);
         ordered.verify(memories).withUserLock(eq(42L), any(Runnable.class));
         ordered.verify(jdbc).queryForList("SELECT id FROM `user` WHERE id=? FOR UPDATE", 42L);
-        verify(jdbc).update("DELETE FROM crisis_alert WHERE user_id=?", 42L);
+        verify(jdbc).update("DELETE FROM crisis_alert WHERE user_id=? AND session_id IS NULL", 42L);
         verify(jdbc).update("DELETE FROM user_memory WHERE user_id=?", 42L);
         verify(jdbc).update("DELETE FROM user_privacy_consent WHERE user_id=?", 42L);
         verify(jdbc).update("DELETE FROM admin_contact_view_log WHERE target_user_id=? OR admin_id=?", 42L, 42L);

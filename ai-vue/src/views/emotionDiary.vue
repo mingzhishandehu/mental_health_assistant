@@ -15,7 +15,7 @@
             <div class="diary-card mood-card">
                 <div class="card-header">
                     <div class="title">今日情绪评分</div>
-                    <div class="subtitle">您今天的整体情绪状态如何？（1-10分）</div>
+                    <div class="subtitle">您今天的整体情绪状态如何？（1–10 分）连续七天每天的评分都低于 6 分时，系统会提醒管理员联系您。</div>
                 </div>
                 <div class="rate-wrapper">
                     <el-rate
